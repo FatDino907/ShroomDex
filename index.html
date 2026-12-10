@@ -256,15 +256,15 @@ nav .tab{flex:1 1 auto;font-size:15px;padding:10px 3px 10px 15px}nav .tab::befor
 .qzsel{width:100%;margin-top:8px;padding:9px 10px;border-radius:6px;border:1.5px solid var(--ink2);background:var(--panel);color:var(--ink);font:16px system-ui}
 .qzpool{margin:14px 0 0}
 .qztop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 8px;font-size:13px}
-.qzcard{background:var(--noise),linear-gradient(170deg,var(--panel),var(--paper2));border:1.5px solid var(--ink2);border-radius:6px;padding:12px;box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px rgba(54,38,26,.18),1px 2px 0 rgba(54,38,26,.22);text-align:center}
+.qzcard{background:#fffdf8;border:1.5px solid var(--ink2);border-radius:6px;padding:12px;box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px rgba(54,38,26,.18),1px 2px 0 rgba(54,38,26,.22);text-align:center}
 .qzcard .sec{text-align:left}
-.qzimg{display:block;max-width:100%;max-height:300px;width:auto;margin:0 auto;object-fit:contain;mix-blend-mode:multiply}
+.qzimg{display:block;max-width:100%;max-height:300px;width:auto;margin:0 auto;object-fit:contain;border-radius:6px}
 .qzq{font:italic 18px var(--fhead);margin:8px 0 2px}
 .qzans{margin-top:4px}.qzans .btn{flex:1;margin-top:10px}
 .qzgot{background:var(--pine)}.qzmiss{background:var(--rust,#8c3b20)}
 .qzmini{font-size:12px}
 .qzcrop{width:100%;aspect-ratio:4/3;overflow:hidden;position:relative}
-.qzcrop img{position:absolute;top:0;height:100%;width:300%;max-width:none;object-fit:fill;mix-blend-mode:multiply}
+.qzcrop img{position:absolute;top:0;height:100%;width:300%;max-width:none;object-fit:fill}
 .qzcrop.c0 img{left:0}.qzcrop.c1 img{left:-100%}.qzcrop.c2 img{left:-200%}
 .qzstage{padding:18px 8px;font-size:17px;line-height:1.45}
 .qzopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -280,7 +280,7 @@ nav .tab{flex:1 1 auto;font-size:15px;padding:10px 3px 10px 15px}nav .tab::befor
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 </head>
 <body><div id="app">
-<header><div class="brand"><img src="icon-192.png" alt="" width="44" height="44"><div><h1>ShroomDex</h1><small>The Sweet Smell of Decay · v31</small></div></div>
+<header><div class="brand"><img src="icon-192.png" alt="" width="44" height="44"><div><h1>ShroomDex</h1><small>The Sweet Smell of Decay · v32</small></div></div>
 <div class="hr"><button class="avb" id="avb" aria-label="Your avatar" hidden><img alt="" width="44" height="44"></button><div class="lv"><span id="rank" class="rank"></span><span id="lvl"></span><div class="bar"><i id="xpb"></i></div></div></div></header>
 <main>
 <section id="map" aria-label="Map"></section>
