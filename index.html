@@ -245,21 +245,52 @@ nav .tab{flex:1 1 auto;font-size:15px;padding:10px 3px 10px 15px}nav .tab::befor
 @media (max-width:370px){nav{gap:5px;padding-left:8px;padding-right:8px}nav .tab{font-size:14px;padding-left:13px}nav .tab::before{left:4px;width:4px;height:4px}}
 .sec.sf{border:2px solid var(--ochre);background:color-mix(in srgb,var(--ochre) 8%,var(--paper2));box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--ochre) 8%,var(--paper2)),inset 0 0 0 4px color-mix(in srgb,var(--ochre) 40%,transparent)}.sec.sf h4{color:var(--ochre);border-bottom-color:color-mix(in srgb,var(--ochre) 45%,transparent)}.lockh{font-style:italic}.nfy{display:block;font:italic 11px system-ui;color:var(--mute);margin-top:2px}
 #dex .tile{position:relative;background:var(--noise),linear-gradient(170deg,var(--panel),var(--paper2));border:1.5px solid var(--line);box-shadow:none}#dex .tile .n{color:var(--ink);font-style:normal}#dex .tile img{filter:none!important;transform:none}#dex .tile.fnd{border:3px solid #c9a02c}#dex .tile.fnd::after{content:"\2713";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#c9a02c;color:#fff;font:bold 13px/20px system-ui;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.sec.gs p{margin:.4em 0}.gsp{display:block;width:100%;height:auto;border-radius:6px;margin:6px 0 2px}.gcap{display:flex;justify-content:space-around;margin:0 0 8px!important;font-style:italic;font-size:12px;color:var(--mute);letter-spacing:.06em}.sec.gs .gsc{font-style:italic}</style><script>try{const L=JSON.parse(localStorage.getItem('ff-look')||'{}'),r=document.documentElement;if(L.skin==='night')r.setAttribute('data-theme','dark');else if(L.skin&&L.skin!=='auto'){r.setAttribute('data-theme','light');if(L.skin!=='parchment')r.setAttribute('data-skin',L.skin)}}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="preload" href="fonts/fell.woff2" as="font" type="font/woff2" crossorigin><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ShroomDex"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#36261a">
+.sec.gs p{margin:.4em 0}.gsp{display:block;width:100%;height:auto;border-radius:6px;margin:6px 0 2px}.gcap{display:flex;justify-content:space-around;margin:0 0 8px!important;font-style:italic;font-size:12px;color:var(--mute);letter-spacing:.06em}.sec.gs .gsc{font-style:italic}
+#quiz{position:absolute;inset:0;overflow:auto;padding:4px 16px 24px}
+.qz{max-width:560px;margin:0 auto;text-align:center}
+.qzh{font:30px var(--fhead);margin:6px 0 2px}
+.qzl{font:18px var(--fhead);text-align:left;margin:14px 0 6px}
+.qrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.qchip{padding:8px 14px;border-radius:99px;border:1.5px solid var(--ink2);background:var(--panel);color:var(--ink);font:15px system-ui;cursor:pointer}
+.qchip.on{background:var(--pine);border-color:var(--pine);color:#fff}
+.qzsel{width:100%;margin-top:8px;padding:9px 10px;border-radius:6px;border:1.5px solid var(--ink2);background:var(--panel);color:var(--ink);font:16px system-ui}
+.qzpool{margin:14px 0 0}
+.qztop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 8px;font-size:13px}
+.qzcard{background:var(--noise),linear-gradient(170deg,var(--panel),var(--paper2));border:1.5px solid var(--ink2);border-radius:6px;padding:12px;box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px rgba(54,38,26,.18),1px 2px 0 rgba(54,38,26,.22);text-align:center}
+.qzcard .sec{text-align:left}
+.qzimg{display:block;max-width:100%;max-height:300px;width:auto;margin:0 auto;object-fit:contain;mix-blend-mode:multiply}
+.qzq{font:italic 18px var(--fhead);margin:8px 0 2px}
+.qzans{margin-top:4px}.qzans .btn{flex:1;margin-top:10px}
+.qzgot{background:var(--pine)}.qzmiss{background:var(--rust,#8c3b20)}
+.qzmini{font-size:12px}
+.qzcrop{width:100%;aspect-ratio:4/3;overflow:hidden;position:relative}
+.qzcrop img{position:absolute;top:0;height:100%;width:300%;max-width:none;object-fit:fill;mix-blend-mode:multiply}
+.qzcrop.c0 img{left:0}.qzcrop.c1 img{left:-100%}.qzcrop.c2 img{left:-200%}
+.qzstage{padding:18px 8px;font-size:17px;line-height:1.45}
+.qzopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.qzopt{padding:12px 8px;border-radius:6px;border:1.5px solid var(--ink2);background:var(--panel);color:var(--ink);font:16px var(--fhead);cursor:pointer}
+.qzopt.ok{background:#d9e8c8;border-color:#3f5a36;color:#22301d}
+.qzopt.bad{background:#f1d2c8;border-color:#8c3b20;color:#3a1f12}
+.qzfb{margin-top:12px;padding:10px 12px;border-radius:6px;border:1.5px solid var(--ink2);background:var(--panel);text-align:left}
+.qzfb.ok{border-color:#3f5a36}.qzfb.bad{border-color:#8c3b20}
+.qzres{font:22px var(--fhead);margin:0 0 4px;text-align:center}
+.qzdone{padding:24px 12px}
+</style><script>try{const L=JSON.parse(localStorage.getItem('ff-look')||'{}'),r=document.documentElement;if(L.skin==='night')r.setAttribute('data-theme','dark');else if(L.skin&&L.skin!=='auto'){r.setAttribute('data-theme','light');if(L.skin!=='parchment')r.setAttribute('data-skin',L.skin)}}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="preload" href="fonts/fell.woff2" as="font" type="font/woff2" crossorigin><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ShroomDex"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#36261a">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 </head>
 <body><div id="app">
-<header><div class="brand"><img src="icon-192.png" alt="" width="44" height="44"><div><h1>ShroomDex</h1><small>The Sweet Smell of Decay · v30</small></div></div>
+<header><div class="brand"><img src="icon-192.png" alt="" width="44" height="44"><div><h1>ShroomDex</h1><small>The Sweet Smell of Decay · v31</small></div></div>
 <div class="hr"><button class="avb" id="avb" aria-label="Your avatar" hidden><img alt="" width="44" height="44"></button><div class="lv"><span id="rank" class="rank"></span><span id="lvl"></span><div class="bar"><i id="xpb"></i></div></div></div></header>
 <main>
 <section id="map" aria-label="Map"></section>
 <section id="dex" hidden aria-label="Mushroomdex"></section>
 <section id="odd" hidden aria-label="Interesting Oddities"></section>
+<section id="quiz" hidden aria-label="Quiz"></section>
 <section id="ach" hidden aria-label="Field journal: stamps, XP and themes"></section>
 <button class="chip" id="loc">Locate me</button><div class="fab"><button class="upb" id="upb" aria-label="Upload photos from your gallery" title="Upload photos"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 12.4c-.1-1.6 1-2.7 2.5-2.7l26.8-.3c1.5 0 2.6 1.1 2.6 2.6l.2 23.6c0 1.5-1.1 2.7-2.6 2.7l-26.8.2c-1.5 0-2.6-1.1-2.6-2.6z"/><path d="M9.2 31.5l8.8-8.6 6.4 6.1 4.2-3.9 9.9 8.6"/><circle cx="31.5" cy="17.4" r="2.6"/><path d="M24 44.5V35.8M20.3 39.3l3.7-3.9 3.8 3.8" stroke-width="2.2"/></svg></button><button class="camb" id="camb" aria-label="Photograph a mushroom" title="Take a photo"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 16.2c0-2 1.4-3.3 3.3-3.4l6-.2 2.6-4.1c.5-.8 1.2-1.1 2.1-1.1l7.4.1c.9 0 1.6.4 2 1.1l2.5 4 6.3.1c1.9 0 3.1 1.5 3.1 3.4l-.3 19.2c0 1.9-1.4 3.2-3.3 3.2L9.6 38.8c-1.9 0-3.2-1.4-3.2-3.3z"/><circle cx="24" cy="25.5" r="8.2"/><path d="M19.6 23.2c.8-2 2.6-3.3 4.7-3.4" stroke-width="1.8"/><path d="M35.2 18.4h2.4M10.5 12.6V10.4h4.2"/></svg></button></div><div class="hint" id="placeh" hidden></div><input type="file" id="upf" accept="image/*" multiple hidden><div class="toast" id="toast" hidden></div><input type="file" id="cam" accept="image/*" capture="environment" hidden>
 </main>
-<nav><button class="tab" id="tm" aria-pressed="true">Map</button><button class="tab" id="td" aria-pressed="false">Mushroomdex</button><button class="tab" id="to" aria-pressed="false">Oddities</button><button class="tab" id="tj" aria-pressed="false">Journal</button></nav>
+<nav><button class="tab" id="tm" aria-pressed="true">Map</button><button class="tab" id="td" aria-pressed="false">Mushroomdex</button><button class="tab" id="to" aria-pressed="false">Oddities</button><button class="tab" id="tj" aria-pressed="false">Journal</button><button class="tab" id="tq" aria-pressed="false">Quiz</button></nav>
 </div>
 <div id="ovl"></div>
 <script>
@@ -670,8 +701,8 @@ return `<div class="fam" data-f="${esc(f)}"><h2>${f}</h2><span>${n}/${L.length}$
 $('#dq').oninput=()=>{dexQ=$('#dq').value;dexFilter()};dexFilter();d.querySelectorAll('.lt').forEach(b=>b.onclick=async()=>{const f=st.later[+b.dataset.i];toast('Identifying…');pendT=f.t;cur=f.d?{d:f.d,dq:f.dq||0,se:f.se||seasonOf(f.d)}:null;sheet(f.p,f.lat!=null?{lat:f.lat,lon:f.lon,acc:0,src:f.ls||null}:null,await identify(f.p))});d.querySelectorAll('.tile:not(.lt)').forEach(b=>b.onclick=()=>detail(byId(b.dataset.id)));$('#key').onclick=keyset;$('#aud').onclick=()=>auditOpen();$('#exp').onclick=exportData;$('#imp').onclick=()=>$('#impf').click();$('#impf').onchange=importData;$('#rst').onclick=()=>{if(confirm('Reset all progress?')){st={got:{},xp:0,finds:[],later:[]};save();hud();drawDex();drawMap()}}}
 function detail(s){const g=st.got[s.id];
 $('#ovl').innerHTML=`<div class="ov"><div class="card">${art(s,'art',g?'stk':'')}${((f)=>f&&f.p?`<img class="ph" src="${f.p}" alt="Your photo of ${s.n}">`:'')((st.finds||[]).slice().reverse().find(x=>x.id===s.id))}<h2>${s.n}</h2>${g?'':'<p class="mute nfy">Not found yet</p>'}<p class="mute"><i>${s.l}</i></p>${s.a&&s.a.length?`<p class="mute aka">Also called: ${esc(s.a.join(' · '))}</p>`:''}<p><span class="badge" style="--c:var(${H[s.h][1]})">${H[s.h][0]}</span> <span class="badge" style="--c:${R[s.r][1]}">${R[s.r][0]}</span></p><p>${s.o}</p>${s.k?`<div class="sec"><h4>How to spot it</h4><p>${esc(s.k)}</p></div>`:''}${s.x?`<div class="sec la${/deadly/i.test(s.x)?' dz':''}"><h4>Lookalikes</h4><p>${esc(s.x)}</p></div>`:''}${s.g?`<div class="sec gs"><h4>Growth stages</h4>${GPANEL.has(s.id)?`<img class="gsp" src="growth/${s.id}.webp" alt="${esc(s.n)}: young, mature and old" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><p class="gcap"><span>Young</span><span>Mature</span><span>Old</span></p>`:''}<p><b>Young:</b> ${esc(s.g.y)}</p><p><b>Mature:</b> ${esc(s.g.m)}</p><p><b>Old / decaying:</b> ${esc(s.g.o)}</p><p class="gsc"><b>Most confusable stage:</b> ${esc(s.g.c)}</p><p class="mute">Looks alone never prove an ID or edibility.</p></div>`:''}${s.id==='hic'&&ODDITIES_ENABLED?'<p class="xlink">Also in Interesting Oddities: <button class="lnk" onclick="oddDetail(\'hairice\')">Hair ice</button> (Ice &amp; frost)</p>':''}<p class="mute">Season: ${s.s}${g?' · Found '+g+'×':''}</p><p class="mute">Never eat a mushroom based on this app.</p>${((F)=>F.length?`<h3>Your finds</h3>${F.map(([f,i])=>`<div class="cand" style="cursor:default">${f.p?`<img src="${f.p}" alt="" style="object-fit:cover">`:''}<span><small>${fmtD(f.t)}${f.lat!=null?' · on the map':''}</small>${f.cs?`<br><small class="idc">${f.cf!=null?'Auto-ID confidence '+confB(f.cf):'Picked by you'+(f.ai&&byId(f.ai)&&f.ai!==f.id?' (auto-ID top match: '+esc(byId(f.ai).n)+')':'')}</small>${f.cs.length?`<details class="idd"><summary>Auto-ID candidates</summary>${f.cs.map(m=>`<div>${esc(byId(m.id)?byId(m.id).n:m.id)} ${confB(m.pct)}${m.why?' <small class="mute">'+esc(m.why)+'</small>':''}</div>`).join('')}</details>`:''}`:''}${f.x&&f.x.length?`<span class="ang">${f.p?`<span><img src="${f.p}" alt="Main photo"></span>`:''}${f.x.map((x,j)=>`<span><img src="${x.p}" alt="Extra angle"><button class="ax" data-i="${i}" data-j="${j}" aria-label="Delete this photo">×</button></span>`).join('')}</span>`:''}${revHtml(f,i)}<br><button class="lnk chg" data-i="${i}">Change species</button>${f.p?` · <button class="lnk rck" data-i="${i}">Re-check</button>`:''} · <button class="lnk del" data-i="${i}">Delete</button></span></div>`).join('')}`:'')((st.finds||[]).map((f,i)=>[f,i]).filter(([f])=>f.id===s.id).reverse())}<button class="btn alt" id="x">Close</button></div></div>`;$('#x').onclick=close;document.querySelectorAll('.chg').forEach(b=>b.onclick=()=>changeSp(+b.dataset.i));document.querySelectorAll('.rk-keep').forEach(b=>b.onclick=()=>revAct('keep',+b.dataset.i));document.querySelectorAll('.rk-chg').forEach(b=>b.onclick=()=>revAct('chg',+b.dataset.i));document.querySelectorAll('.rk-dis').forEach(b=>b.onclick=()=>revAct('dis',+b.dataset.i));document.querySelectorAll('.rck').forEach(b=>b.onclick=()=>auditOpen(st.finds[+b.dataset.i]));document.querySelectorAll('.del[data-i]').forEach(b=>b.onclick=()=>delFind(+b.dataset.i));document.querySelectorAll('.ax').forEach(b=>b.onclick=()=>delAngle(+b.dataset.i,+b.dataset.j))}
-function tab(m){if(m==='o'&&!ODDITIES_ENABLED)m='m';if(placing&&m!=='m'){const ph=placing.photo;endPlace();askLoc(ph)}if(att&&m!=='m'){const a=att;endAtt();setTimeout(()=>sheet(a.photo,a.l,a.c),0)}$('#camb').hidden=m!=='m';$('#upb').hidden=m!=='m';$('#loc').hidden=m!=='m';$('#map').hidden=m!=='m';$('#dex').hidden=m!=='d';$('#odd').hidden=m!=='o';$('#ach').hidden=m!=='a';$('#tm').setAttribute('aria-pressed',m==='m');$('#td').setAttribute('aria-pressed',m==='d');$('#tj').setAttribute('aria-pressed',m==='a');if($('#to'))$('#to').setAttribute('aria-pressed',m==='o');if(m==='d')drawDex();else if(m==='o'){drawOdd();$('#odd').scrollTop=0}else if(m==='a'){drawAch();$('#ach').scrollTop=0}else drawMap()}
-$('#tm').onclick=()=>tab('m');$('#td').onclick=()=>tab('d');if($('#to'))$('#to').onclick=()=>tab('o');$('#tj').onclick=()=>tab('a');lookCheck();
+function tab(m){if(m==='o'&&!ODDITIES_ENABLED)m='m';if(placing&&m!=='m'){const ph=placing.photo;endPlace();askLoc(ph)}if(att&&m!=='m'){const a=att;endAtt();setTimeout(()=>sheet(a.photo,a.l,a.c),0)}$('#camb').hidden=m!=='m';$('#upb').hidden=m!=='m';$('#loc').hidden=m!=='m';$('#map').hidden=m!=='m';$('#dex').hidden=m!=='d';$('#odd').hidden=m!=='o';$('#ach').hidden=m!=='a';$('#quiz').hidden=m!=='q';$('#tm').setAttribute('aria-pressed',m==='m');$('#td').setAttribute('aria-pressed',m==='d');$('#tj').setAttribute('aria-pressed',m==='a');$('#tq').setAttribute('aria-pressed',m==='q');if($('#to'))$('#to').setAttribute('aria-pressed',m==='o');if(m==='d')drawDex();else if(m==='o'){drawOdd();$('#odd').scrollTop=0}else if(m==='a'){drawAch();$('#ach').scrollTop=0}else if(m==='q'){if(!qz)qzHome();$('#quiz').scrollTop=0}else drawMap()}
+$('#tm').onclick=()=>tab('m');$('#td').onclick=()=>tab('d');if($('#to'))$('#to').onclick=()=>tab('o');$('#tj').onclick=()=>tab('a');$('#tq').onclick=()=>tab('q');lookCheck();
 drawMap();hud();
 let pendT=null;
 const laterHtml=()=>{const L=st.later||[];return L.length?`<div class="fam"><h2>To identify</h2><span>${L.length} saved</span></div><div class="grid">${L.map((f,i)=>`<button class="tile lt" data-i="${i}"><img src="${f.p}" alt="Saved photo"><div class="n">Tap to identify</div></button>`).join('')}</div>`:''};
@@ -734,4 +765,111 @@ $('#upb').onclick=()=>$('#upf').click();
 $('#upf').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;Q.push(...fs);qN+=fs.length;if(!qOn)nextUp();else toast(fs.length+' more added to the queue')};
 
 addEventListener('resize',()=>{if(!$('#map').hidden)drawMap()});
+/* ===== v31 Quiz: flashcards, picture quiz, growth-stage questions. Stats live in localStorage 'ff-quiz' only; finds/progress/achievements untouched. ===== */
+const QZ_KEY='ff-quiz';
+function qzLoad(){try{return JSON.parse(localStorage.getItem(QZ_KEY)||'{}')||{}}catch(e){return{}}}
+function qzSave(Q){try{localStorage.setItem(QZ_KEY,JSON.stringify(Q))}catch(e){}}
+function qzStat(id){const Q=qzLoad();return Q[id]||{h:0,m:0}}
+function qzBump(id,ok){const Q=qzLoad();const s=Q[id]||{h:0,m:0};if(ok)s.h++;else s.m++;Q[id]=s;qzSave(Q)}
+const qzOpt={mode:'flash',filter:'all',fam:'',size:10};
+let qz=null;
+const qzShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const qzToxic=s=>s.h==='deadly'||s.h==='poisonous';
+function qzPool(){
+  let L=S.slice();const f=qzOpt.filter;
+  if(f==='toxic')L=L.filter(qzToxic);
+  else if(f==='family')L=L.filter(s=>s.f===qzOpt.fam);
+  else if(f==='found')L=L.filter(s=>st.got[s.id]);
+  else if(f==='missed')L=L.filter(s=>qzStat(s.id).m>0).sort((a,b)=>(qzStat(b.id).m-qzStat(b.id).h)-(qzStat(a.id).m-qzStat(a.id).h));
+  if(qzOpt.mode==='growth')L=L.filter(s=>s.g);
+  return L}
+function qzDeck(){const L=qzPool();const n=qzOpt.size==='all'?L.length:Math.min(+qzOpt.size,L.length);
+  return qzOpt.filter==='missed'?L.slice(0,n):qzShuf(L).slice(0,n)}
+function qzNorm(t){return (t||'').toLowerCase().replace(/[’']/g,"'")}
+function qzDistractors(s,n){
+  const others=S.filter(o=>o.id!==s.id),x=qzNorm(s.x),out=[];
+  const named=qzShuf(others.filter(o=>[o.n,o.l].concat(o.a||[]).some(nm=>nm&&nm.length>3&&x.includes(qzNorm(nm)))));
+  const fam=qzShuf(others.filter(o=>o.f===s.f&&!named.includes(o)));
+  const rest=qzShuf(others.filter(o=>!named.includes(o)&&!fam.includes(o)));
+  for(const o of named.concat(fam,rest)){if(out.length>=n)break;out.push(o)}
+  return out}
+function qzHome(){
+  qz=null;const fams=[...new Set(S.map(s=>s.f))];if(!qzOpt.fam)qzOpt.fam=fams[0];
+  const chip=(k,v,label,on)=>`<button class="qchip ${on?'on':''}" data-${k}="${esc(v)}">${label}</button>`;
+  const pool=qzPool().length;
+  $('#quiz').innerHTML=`<div class="qz"><h2 class="qzh">Quiz</h2>
+  <h3 class="qzl">Mode</h3><div class="qrow">${chip('mode','flash','Flashcards',qzOpt.mode==='flash')}${chip('mode','pic','Picture quiz',qzOpt.mode==='pic')}${chip('mode','growth','Growth stages',qzOpt.mode==='growth')}</div>
+  <h3 class="qzl">Which species</h3><div class="qrow">${chip('filter','all','All',qzOpt.filter==='all')}${chip('filter','toxic','Deadly / toxic',qzOpt.filter==='toxic')}${chip('filter','found','Found only',qzOpt.filter==='found')}${chip('filter','missed','Most missed',qzOpt.filter==='missed')}${chip('filter','family','By family',qzOpt.filter==='family')}</div>
+  ${qzOpt.filter==='family'?`<select id="qzfam" class="qzsel" aria-label="Family">${fams.map(f=>`<option ${f===qzOpt.fam?'selected':''}>${esc(f)}</option>`).join('')}</select>`:''}
+  <h3 class="qzl">Deck size</h3><div class="qrow">${chip('size','10','10',qzOpt.size==10)}${chip('size','20','20',qzOpt.size==20)}${chip('size','all','All',qzOpt.size==='all')}</div>
+  <p class="mute qzpool">${pool} species match${qzOpt.mode==='growth'?' (with growth-stage notes)':''}.</p>
+  <button class="btn" id="qzstart" ${pool?'':'disabled'}>Start</button></div>`;
+  const d=$('#quiz');
+  d.querySelectorAll('.qchip').forEach(b=>b.onclick=()=>{if(b.dataset.mode)qzOpt.mode=b.dataset.mode;if(b.dataset.filter)qzOpt.filter=b.dataset.filter;if(b.dataset.size)qzOpt.size=b.dataset.size;qzHome()});
+  const fs=$('#qzfam');if(fs)fs.onchange=()=>{qzOpt.fam=fs.value;qzHome()};
+  $('#qzstart').onclick=qzStart}
+function qzStart(){const deck=qzDeck();if(!deck.length)return;
+  if(qzOpt.mode==='flash'){qz={mode:'flash',queue:deck,total:deck.length,done:0,flipped:false};qzFlash()}
+  else{qz={mode:qzOpt.mode,list:deck,i:0,score:0,streak:0,best:0,answered:false};qzQuestion()}}
+function qzTop(label){return `<div class="qztop"><button class="lnk" id="qzback">‹ Quiz menu</button><span class="mute">${label}</span></div>`}
+function qzBindBack(){const b=$('#qzback');if(b)b.onclick=qzHome}
+/* ---------- flashcards ---------- */
+function qzFlash(){
+  if(!qz.queue.length){$('#quiz').innerHTML=`<div class="qz">${qzTop('')}<div class="qzcard qzdone"><h2>Deck finished</h2><p>You went through ${qz.total} card${qz.total===1?'':'s'}.</p><button class="btn" id="qzag">Quiz menu</button></div></div>`;qzBindBack();$('#qzag').onclick=qzHome;return}
+  const s=qz.queue[0],c=qzStat(s.id);
+  const back=`<h2>${esc(s.n)}</h2><p class="mute"><i>${esc(s.l)}</i></p>
+   ${s.k||s.o?`<div class="sec"><h4>Key ID features</h4><p>${esc(s.k||s.o)}</p></div>`:''}
+   ${s.x?`<div class="sec la${/deadly/i.test(s.x)?' dz':''}"><h4>Lookalikes</h4><p>${esc(s.x)}</p></div>`:''}
+   ${s.g?`<div class="sec gs"><h4>Growth-stage cues</h4><p><b>Young:</b> ${esc(s.g.y)}</p><p><b>Old:</b> ${esc(s.g.o)}</p></div>`:''}
+   <p class="mute">Never eat a mushroom based on this app.</p>`;
+  $('#quiz').innerHTML=`<div class="qz">${qzTop(`Card ${qz.done+1} of ${qz.total} · ${qz.queue.length} left`)}
+   <div class="qzcard ${qz.flipped?'flip':''}" id="qzcard">${qz.flipped?back:`${art(s,'qzimg')}<p class="qzq">What is this?</p>`}</div>
+   ${qz.flipped?`<div class="qrow qzans"><button class="btn qzmiss" id="qzmiss">Missed it</button><button class="btn qzgot" id="qzgot">Got it</button></div>`:`<button class="btn" id="qzflip">Tap to flip</button>`}
+   <p class="mute qzmini">Your record for this species: ${c.h} got it · ${c.m} missed</p></div>`;
+  qzBindBack();
+  const flip=()=>{qz.flipped=true;qzFlash()};
+  if(!qz.flipped){$('#qzflip').onclick=flip;$('#qzcard').onclick=flip}
+  else{$('#qzgot').onclick=()=>qzMark(true);$('#qzmiss').onclick=()=>qzMark(false)}}
+function qzMark(ok){const s=qz.queue.shift();qzBump(s.id,ok);
+  if(ok)qz.done++;else{const at=Math.min(3,qz.queue.length);qz.queue.splice(at,0,s)}
+  qz.flipped=false;qzFlash()}
+/* ---------- picture + growth questions ---------- */
+function qzPanel(s,third){
+  if(third==null)return `<img class="qzimg qzpan" src="growth/${s.id}.webp" alt="Growth-stage panel">`;
+  return `<div class="qzcrop c${third}"><img src="growth/${s.id}.webp" alt="One growth stage"></div>`}
+function qzQuestion(){
+  if(qz.i>=qz.list.length){const n=qz.list.length;$('#quiz').innerHTML=`<div class="qz">${qzTop('')}<div class="qzcard qzdone"><h2>Quiz finished</h2><p>Score: <b>${qz.score} / ${n}</b></p><p class="mute">Best streak: ${qz.best}</p><button class="btn" id="qzag">Quiz menu</button></div></div>`;qzBindBack();$('#qzag').onclick=qzHome;return}
+  const s=qz.list[qz.i];qz.answered=false;qz.cur=s;
+  let kind='pic',html='',prompt='Which species is this?';
+  if(qz.mode==='growth'){
+    kind=Math.random()<0.5?'stage':'gpic';
+    if(kind==='stage'){const stg=['y','m','o'][Math.floor(Math.random()*3)];qz.stage=stg;prompt='Which growth stage is this?';
+      html=`<div class="qzstage"><p class="mute">${esc(s.n)}</p><p>${esc(s.g[stg])}</p></div>`}
+    else html=qzPanel(s)}
+  else{const usePanel=GPANEL.has(s.id)&&Math.random()<0.35;
+    if(usePanel){html=qzPanel(s,Math.floor(Math.random()*3))}else html=art(s,'qzimg')}
+  let opts;
+  if(kind==='stage')opts=qzShuf([{k:'y',n:'Young'},{k:'m',n:'Mature'},{k:'o',n:'Old'}]);
+  else opts=qzShuf([s].concat(qzDistractors(s,3))).map(o=>({k:o.id,n:o.n}));
+  qz.kind=kind;
+  $('#quiz').innerHTML=`<div class="qz">${qzTop(`Question ${qz.i+1} of ${qz.list.length} · Score ${qz.score} · Streak ${qz.streak}`)}
+   <div class="qzcard">${html}<p class="qzq">${prompt}</p></div>
+   <div class="qzopts">${opts.map(o=>`<button class="qzopt" data-k="${esc(o.k)}">${esc(o.n)}</button>`).join('')}</div><div id="qzfb"></div></div>`;
+  qzBindBack();
+  document.querySelectorAll('.qzopt').forEach(b=>b.onclick=()=>qzAnswer(b.dataset.k))}
+function qzAnswer(k){
+  if(qz.answered)return;qz.answered=true;const s=qz.cur;
+  const right=qz.kind==='stage'?qz.stage:s.id;const ok=k===right;
+  qzBump(s.id,ok);
+  if(ok){qz.score++;qz.streak++;qz.best=Math.max(qz.best,qz.streak)}else qz.streak=0;
+  document.querySelectorAll('.qzopt').forEach(b=>{b.disabled=true;if(b.dataset.k===right)b.classList.add('ok');else if(b.dataset.k===k)b.classList.add('bad')});
+  const stageName={y:'Young',m:'Mature',o:'Old'};
+  let note='';
+  if(qz.kind==='stage')note=`<p>This describes the <b>${stageName[qz.stage]}</b> stage of <b>${esc(s.n)}</b>.</p>${s.g.c?`<p><b>Most confusable stage:</b> ${esc(s.g.c)}</p>`:''}`;
+  else note=`<p>It is <b>${esc(s.n)}</b> <i>(${esc(s.l)})</i>.</p>${s.x?`<p><b>How to tell apart:</b> ${esc(s.x)}</p>`:''}${qz.kind==='gpic'&&s.g?`<p class="mute">Panel order: Young · Mature · Old.</p>`:''}`;
+  $('#qzfb').innerHTML=`<div class="qzfb ${ok?'ok':'bad'}"><p class="qzres">${ok?'Right!':'Not quite.'}</p>${note}<p class="mute">Never eat a mushroom based on this app.</p><button class="btn" id="qznext">${qz.i+1>=qz.list.length?'See results':'Next'}</button></div>`;
+  const t=$('.qztop span');if(t)t.textContent=`Question ${qz.i+1} of ${qz.list.length} · Score ${qz.score} · Streak ${qz.streak}`;
+  $('#qznext').onclick=()=>{qz.i++;qzQuestion()};
+  $('#qzfb').scrollIntoView({block:'nearest',behavior:'smooth'})}
+
 </script></body></html>
