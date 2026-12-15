@@ -1,4 +1,4 @@
-/* ShroomDex on-device identification (v33; v34 adds the dex classifier head, see OD_MODEL.head).
+/* ShroomDex on-device identification (v33).
    Runs a fungi classifier inside the browser. No API key, no cost, works offline once cached.
    Everything about the model lives in OD_MODEL below, so a different model can be swapped in
    by changing that one object (and its files in ml/). */
@@ -14,10 +14,7 @@ const OD_MODEL={
   topN:12,          // model guesses considered before mapping
   showN:5,          // guesses shown
   nn:{min:0.80,max:3},   // "matches your past finds": minimum cosine similarity, max matches shown
-  fp:{db:'ff-od',store:'fp',max:3000},
-  /* v34: dex classifier head on top of the model's 1280-value embedding (trained on open-license iNaturalist photos).
-     Set enabled:false to go back to the v33 behaviour (base model labels mapped to the dex). */
-  head:{enabled:true,weights:'ml/dex-head.bin',classes:'ml/dex-head.json',dim:1280,showN:5,extraBase:2}
+  fp:{db:'ff-od',store:'fp',max:3000}
 };
 /* Model label (Latin) -> dex id, for names that differ only by synonym or regional species split.
    Only used where the dex itself treats them as the same entry (see the dex "aka" names). */
@@ -34,8 +31,7 @@ OD.load=function(){if(OD.model)return Promise.resolve(OD.model);if(OD.loading)re
     for(const s of OD_MODEL.scripts)await odLoadScript(s);
     tflite.setWasmPath(new URL(OD_MODEL.dir,location.href).href);
     const [m,txt]=await Promise.all([tflite.loadTFLiteModel(OD_MODEL.model),fetch(OD_MODEL.labels).then(r=>{if(!r.ok)throw new Error('labels '+r.status);return r.text()})]);
-    OD.labels=txt.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);OD.model=m;
-    if(OD_MODEL.head&&OD_MODEL.head.enabled){try{await OD.loadHead()}catch(e){console.warn('dex head not loaded, using base model mapping',e);OD.head=null}}OD.timing.loadMs=Math.round(performance.now()-t0);return m})();
+    OD.labels=txt.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);OD.model=m;OD.timing.loadMs=Math.round(performance.now()-t0);return m})();
   OD.loading.catch(()=>{OD.loading=null});return OD.loading};
 
 async function odPixels(photo){const im=new Image();im.src=photo;await im.decode();
@@ -56,22 +52,6 @@ OD.run=async function(photo){const hit=OD.cache.get(photo);if(hit)return hit;
   if(out instanceof tf.Tensor)out.dispose();else Object.values(out).forEach(t=>t.dispose());
   OD.timing.lastInferMs=Math.round(performance.now()-t1);OD.timing.lastTotalMs=Math.round(performance.now()-t0);
   const r={probs,emb};OD.cache.set(photo,r);if(OD.cache.size>12)OD.cache.delete(OD.cache.keys().next().value);return r};
-
-/* ---------- dex head (v34) ---------- */
-function odF16(u16){const s=(u16&0x8000)?-1:1,e=(u16>>10)&0x1f,f=u16&0x3ff;if(e===0)return s*Math.pow(2,-14)*(f/1024);if(e===31)return f?NaN:s*Infinity;return s*Math.pow(2,e-15)*(1+f/1024)}
-OD.loadHead=async function(){const H=OD_MODEL.head;
-  const [buf,meta]=await Promise.all([fetch(H.weights).then(r=>{if(!r.ok)throw new Error('head '+r.status);return r.arrayBuffer()}),fetch(H.classes).then(r=>{if(!r.ok)throw new Error('head classes '+r.status);return r.json()})]);
-  const cls=meta.classes,n=cls.length,dim=H.dim,u=new Uint16Array(buf);
-  if(u.length!==n*dim+n)throw new Error('head size mismatch');
-  const W=new Float32Array(n*dim),b=new Float32Array(n);
-  for(let i=0;i<n*dim;i++)W[i]=odF16(u[i]);for(let i=0;i<n;i++)b[i]=odF16(u[n*dim+i]);
-  OD.head={cls,n,dim,W,b}};
-/* returns [{id,p}] sorted, p = softmax probability 0..1 */
-OD.headScores=function(emb){const h=OD.head;if(!h||!emb)return null;let norm=0;for(let i=0;i<h.dim;i++)norm+=emb[i]*emb[i];norm=Math.sqrt(norm)||1;
-  const z=new Float32Array(h.n);let mx=-Infinity;
-  for(let c=0;c<h.n;c++){let s=0,o=c*h.dim;for(let i=0;i<h.dim;i++)s+=h.W[o+i]*emb[i];s=s/norm+h.b[c];z[c]=s;if(s>mx)mx=s}
-  let sum=0;for(let c=0;c<h.n;c++){z[c]=Math.exp(z[c]-mx);sum+=z[c]}
-  return Array.from(z,(v,c)=>({id:h.cls[c],p:v/sum})).filter(x=>byId(x.id)).sort((a,b)=>b.p-a.p)};
 
 /* ---------- mapping model labels to dex entries ---------- */
 const odBinom=s=>{const m=String(s||'').trim().match(/^([A-Z][a-z]+)\s+([a-z-]+)/);return m?m[1]+' '+m[2]:null};
@@ -117,19 +97,7 @@ OD.nearest=async function(emb){if(!emb)return[];const all=(await OD.fpAll()).fil
 /* ---------- identification ---------- */
 OD.rank=function(probs){return Array.from(probs,(p,i)=>[i,p]).sort((a,b)=>b[1]-a[1]).slice(0,OD_MODEL.topN)}
 /* mushroom identify: returns an array like Claude's (id, pct, why) with extra fields od/mk/genus/nn/past, plus .outside and .nn */
-OD.identify=async function(photo){const base=await OD.identifyBase(photo);
-  const hs=OD.head?OD.headScores((await OD.run(photo)).emb):null;
-  if(!hs||!hs.length)return base;
-  const H=OD_MODEL.head,out=[],seen=new Set();
-  hs.slice(0,H.showN).forEach(x=>{seen.add(x.id);out.push({id:x.id,pct:Math.round(x.p*100),mk:'head',why:'ShroomDex classifier (trained for your dex)'})});
-  /* keep the base model's dex guesses that the head did not list: close relatives first, then exact matches */
-  const ex=base.filter(m=>!seen.has(m.id)&&(m.mk==='genus'||m.mk==='exact')).sort((a,b)=>(a.mk==='genus'?0:1)-(b.mk==='genus'?0:1));
-  ex.slice(0,H.extraBase).forEach(m=>{seen.add(m.id);out.push(Object.assign({},m,{fromBase:1}))});
-  base.filter(m=>m.mk==='past'&&!seen.has(m.id)).forEach(m=>{seen.add(m.id);out.push(m)});
-  (base.nn||[]).forEach(x=>{const e=out.find(o=>o.id===x.id);if(e)e.past=Math.round(x.sim*100)});
-  out.status=out.length?'ok':'not_in_dex';out.note='';out.raw=1;out.od=1;out.outside=base.outside;out.nn=base.nn;out.top=base.top;out.head=1;
-  return out};
-OD.identifyBase=async function(photo){const r=await OD.run(photo);const ranked=OD.rank(r.probs);const out=[],seen=new Set(),outside=[];
+OD.identify=async function(photo){const r=await OD.run(photo);const ranked=OD.rank(r.probs);const out=[],seen=new Set(),outside=[];
   for(const [i,p] of ranked){if(out.length>=OD_MODEL.showN)break;const lab=OD.labels[i]||'';const m=OD.mapLabel(lab);const pct=Math.round(p*100);
     const nm=m.latin+(m.common&&m.common.toLowerCase()!==m.latin.toLowerCase()?' ('+m.common+')':'');
     if(m.kind==='none'){if(p>=0.02&&outside.length<3)outside.push({name:nm,latin:m.latin,pct,genus:m.genus});continue}
@@ -154,7 +122,6 @@ OD.candHtml=function(c){let h='<p class="pfh">On-device guesses <small class="mu
   if(!c.length)h+='<p class="idn">The on-device model did not find a close match in your dex.</p>';
   const row=(m,top)=>{const s=byId(m.id);if(!s)return'';let tag='';
     if(m.mk==='genus')tag='<br><small class="odtag"><b>close relative (genus '+esc(m.genus)+')</b>, not an exact ID · '+(m.genusEntry?'your dex lists this one as the whole genus · ':'')+'model says <i>'+esc(m.ml)+'</i></small>';
-    else if(m.mk==='head')tag='<br><small>'+esc(m.why)+'</small>';
     else if(m.mk==='past')tag='<br><small class="odtag"><b>matches your past finds</b> · '+m.past+'% similar</small>';
     else tag='<br><small>'+esc(m.why)+'</small>';
     if(m.past!=null&&m.mk!=='past')tag+='<br><small class="odtag"><b>matches your past finds</b> · '+m.past+'% similar</small>';
