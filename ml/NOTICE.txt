@@ -1,0 +1,21 @@
+ShroomDex on-device identification: third-party components in this folder (ml/)
+
+1. Fungi species model: "Species classifier: fungi" by mlgraham
+   Source: https://huggingface.co/mlgraham/species-classifier-fungi
+   Code:   https://github.com/mlgraham/species-classifiers
+   License: Apache License 2.0 (see LICENSE-model-apache-2.0.txt)
+   Original file: fungi_int8.tflite (MobileNetV2, 160 px, 341 fungus/lichen classes,
+   trained on the iNaturalist 2021 competition dataset).
+   Change made by ShroomDex: the graph's outputs were extended so the model also
+   returns its 1280-value penultimate-layer embedding (used as a photo fingerprint).
+   Weights are unchanged. The modified file is fungi-int8.tflite. labels.txt is the
+   original label list.
+   The model card states: not for edibility decisions. Never eat a mushroom on the
+   strength of a classifier's output.
+
+2. TensorFlow.js runtime: @tensorflow/tfjs-core 4.9.0, @tensorflow/tfjs-backend-cpu 4.9.0,
+   @tensorflow/tfjs-tflite 0.0.1-alpha.10 (includes the TFLite WebAssembly runtime)
+   Source: https://github.com/tensorflow/tfjs
+   License: Apache License 2.0 (see LICENSE-tensorflow-js-Apache-2.0.txt)
+   Files: tf-core.min.js, tf-backend-cpu.min.js, tf-tflite.min.js,
+   tflite_web_api_cc*.js, tflite_web_api_cc*.wasm
