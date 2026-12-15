@@ -19,3 +19,16 @@ ShroomDex on-device identification: third-party components in this folder (ml/)
    License: Apache License 2.0 (see LICENSE-tensorflow-js-Apache-2.0.txt)
    Files: tf-core.min.js, tf-backend-cpu.min.js, tf-tflite.min.js,
    tflite_web_api_cc*.js, tflite_web_api_cc*.wasm
+
+3. ShroomDex dex classifier head (v34): dex-head.bin and dex-head.json
+   A logistic-regression classifier trained by ShroomDex on the 1280-value
+   embedding from the fungi model above (L2-normalised; weights stored as
+   float16, little-endian: 179 x 1280 weights followed by 179 biases).
+   dex-head.json lists the 179 dex ids in row order.
+   Training photos: 6,144 research-grade iNaturalist observation photos
+   (medium size) for 179 of the 181 ShroomDex dex entries, open licences only:
+   CC0 1,886, CC BY 3,710, CC BY-SA 548. No NC, ND or all-rights-reserved photos.
+   Every photo is credited to its observer, with photo id, observation id and
+   licence, in dex-head-attribution.csv in this folder. Thanks to all the
+   iNaturalist observers who shared their photos under open licences.
+   Photos are (c) their observers and keep their own licences.
