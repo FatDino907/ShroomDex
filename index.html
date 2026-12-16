@@ -234,7 +234,7 @@ textarea,#pick,select{border-radius:3px!important;border:1.5px solid var(--ink2)
 .avshop{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.avi{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 6px 8px;background:var(--noise),var(--paper2);border:1.2px solid var(--line);border-radius:3px;color:var(--ink);cursor:pointer;font:inherit;box-shadow:1px 2px 0 rgba(54,38,26,.14)}.avi img{width:100%;aspect-ratio:1;border-radius:2px;background:var(--panel)}.avi b{font:15px/1.15 var(--fhead);font-weight:400}.avi small{font-size:12px;color:var(--ink2)}.avi.on{border:2px solid var(--pine)}.avi.lk img{filter:grayscale(.85) opacity(.55)}
 .avnm{display:block;margin:12px 0 4px;font:16px var(--fhead);text-align:left}.avnm input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;font:17px var(--fbody);color:var(--ink);background:var(--paper2);border:1.5px solid var(--ink);border-radius:3px}
 .avbuy .btn[disabled]{opacity:.45}
-.pin.od{border-radius:10px!important}.pin.od img{border-radius:7px}.ost{position:absolute;left:-9px;bottom:-9px;width:21px;height:21px;display:block}.ost svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.pin.od{border-radius:10px!important}.pin.od img{border-radius:7px}.pin>img{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:1;object-fit:cover}.ost{position:absolute;left:-9px;bottom:-9px;width:21px;height:21px;display:block}.ost svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
 .oic{width:44px;height:44px;flex:none}.oic.big{width:92px;height:92px;display:block;margin:4px auto 2px}.otile .oic{width:72%;height:auto;aspect-ratio:1;margin:8px auto 4px;display:block}.tile.lock .oic{opacity:.42;filter:grayscale(.7)}.otile .n small{color:var(--mute);font-size:11px}
 .dsw{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}.dsb{flex:0 1 auto;font:16px var(--fhead);color:var(--ink);background:var(--paper2);border:1.2px solid var(--line);border-radius:3px;padding:7px 12px;cursor:pointer}.dsb[aria-selected="true"]{background:var(--pine);color:var(--bg);border-color:var(--ink)}
 .odh{text-align:center;margin:4px 0 0}#dex>.mute{text-align:center;margin:2px 0 8px}.onote{text-align:left;font-size:15px;line-height:1.4}.onote.sm{font-size:13.5px;display:inline-block;margin-top:2px}.xlink{font-size:14px;color:var(--ink2)}.xlink .lnk{color:var(--pine);font-weight:600}
@@ -280,7 +280,7 @@ nav .tab{flex:1 1 auto;font-size:15px;padding:10px 3px 10px 15px}nav .tab::befor
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 </head>
 <body><div id="app">
-<header><div class="brand"><img src="icon-192.png" alt="" width="44" height="44"><div><h1>ShroomDex</h1><small>The Sweet Smell of Decay · v33</small></div></div>
+<header><div class="brand"><img src="icon-192.png" alt="" width="44" height="44"><div><h1>ShroomDex</h1><small>The Sweet Smell of Decay · v35</small></div></div>
 <div class="hr"><button class="avb" id="avb" aria-label="Your avatar" hidden><img alt="" width="44" height="44"></button><div class="lv"><span id="rank" class="rank"></span><span id="lvl"></span><div class="bar"><i id="xpb"></i></div></div></div></header>
 <main>
 <section id="map" aria-label="Map"></section>
@@ -592,7 +592,7 @@ function oddDone(id,l,nm){$('#ovl').innerHTML=`<div class="ov"><div class="card"
 function oddAttList(photo,l,c){const L=oddL().map((f,i)=>[f,i]).filter(([f])=>f.p).sort((a,b)=>(dist(l,a[0])??1e9)-(dist(l,b[0])??1e9)||b[0].t-a[0].t).slice(0,30);
 $('#ovl').innerHTML=`<div class="ov"><div class="card chs"><div class="hd"><h2>Add as another angle</h2><p class="mute">Pick the oddity this photo shows. Extra angles earn 1 XP each, up to 3 per find.</p></div><div class="scr">${L.map(([f,i])=>`<button class="cand oat" data-i="${i}"><img src="${f.p}" alt="" style="object-fit:cover"><span><b>${esc(oname(f))}</b><br><small>${fmtD(f.t)}${fmtM(dist(l,f))}${f.x&&f.x.length?' · '+(f.x.length+1)+' photos':''}</small></span></button>`).join('')}</div><div class="ft"><div class="brow"><button class="btn alt" id="oab">Back</button></div></div></div></div>`;
 $('#oab').onclick=()=>oddSheet(photo,l,c);document.querySelectorAll('.oat').forEach(b=>b.onclick=()=>{const f=st.odd[+b.dataset.i];f.x=f.x||[];f.x.push({p:photo,t:cur&&cur.d?cur.d:Date.now(),lat:l?l.lat:null,lon:l?l.lon:null});if(pendT){st.later=(st.later||[]).filter(x=>x.t!==pendT);pendT=null}save();hud();close();drawMap();toast('Added as another angle of '+oname(f));if(cur&&cur.q)setTimeout(nextUp,600);else cur=null})}
-/* on-device identify (v33): ondevice.js is loaded on the first identify, not at app start */
+/* on-device identify (v33, dex head blend in v35): ondevice.js is loaded on the first identify, not at app start */
 let odP=null;
 function odLoad(){if(typeof OD!=='undefined')return Promise.resolve(OD);if(odP)return odP;
 odP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='ondevice.js';s.onload=()=>res(OD);s.onerror=()=>{odP=null;rej(new Error('Could not load the on-device model'))};document.head.appendChild(s)});return odP}
