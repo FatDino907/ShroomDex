@@ -86,7 +86,7 @@ function odCos(a,b){let d=0,na=0,nb=0;for(let i=0;i<a.length;i++){d+=a[i]*b[i];n
 /* small photo hash so re-saving the same photo replaces its old fingerprint */
 function odHash(s){let h=5381;const step=Math.max(1,Math.floor(s.length/2000));for(let i=0;i<s.length;i+=step)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)+':'+s.length}
 /* called when she confirms a species for a photo */
-OD.remember=async function(photo,id,src){try{if(!photo||!byId(id))return false;const r=await OD.run(photo);if(!r.emb)return false;
+OD.remember=async function(photo,id,src,pct){try{if(!photo||!byId(id))return false;/* 75% rule */if(!(typeof pct==='number'&&isFinite(pct)&&pct>=75))return false;const r=await OD.run(photo);if(!r.emb)return false;
   const all=await OD.fpAll(),ph=odHash(photo);const rec={id,m:OD_MODEL.id,t:Date.now(),src:src||'save',ph,v:odPack(r.emb),kind:'emb'};
   const d=await odDB();const old=all.filter(f=>f.ph===ph);
   await new Promise(res=>{const tx=d.transaction(OD_MODEL.fp.store,'readwrite'),os=tx.objectStore(OD_MODEL.fp.store);old.forEach(f=>os.delete(f.k));os.add(rec);tx.oncomplete=res;tx.onerror=res});
