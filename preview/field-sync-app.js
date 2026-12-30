@@ -82,7 +82,7 @@
           if(c.deleted){ if(i>=0) st.odd.splice(i,1); return; }
           const f = joinFind(c.data, c.photos); if(i>=0) st.odd[i] = f; else st.odd.push(f);
         } else if(c.kind==="setting" && c.record_id==="look" && !c.deleted && c.data && c.data.value){
-          try{ localStorage.setItem("ff-look", JSON.stringify(c.data.value)); if(typeof applyLook==="function") applyLook(getLook()); }catch(e){}
+          try{ localStorage.setItem("ff-look", JSON.stringify(c.data.value)); if(typeof applyLook==="function") applyLook(getLook()); if(typeof drawSettingsThemes==="function" && document.getElementById("settings") && !document.getElementById("settings").hidden) drawSettingsThemes(); }catch(e){}
         }
       });
       await persist();
