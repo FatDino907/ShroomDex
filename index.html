@@ -359,7 +359,7 @@ nav .tab{font-size:15px;padding-left:2px;padding-right:2px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 </head>
 <body class="on-map"><div id="app">
-<header><div class="brand"><img src="icon-192.png" alt="" width="44" height="44"><div><h1>ShroomDex</h1><small>The Sweet Smell of Decay · v42</small></div></div>
+<header><div class="brand"><img src="icon-192.png" alt="" width="44" height="44"><div><h1>ShroomDex</h1><small>The Sweet Smell of Decay · v43</small></div></div>
 <div class="hr"><button class="avb" id="avb" aria-label="Your avatar" hidden><img alt="" width="44" height="44"></button><div class="lv"><span id="rank" class="rank"></span><span id="lvl"></span><div class="bar"><i id="xpb"></i></div></div></div></header>
 <main>
 <section id="map" aria-label="Map"></section>
@@ -381,13 +381,13 @@ nav .tab{font-size:15px;padding-left:2px;padding-right:2px}
 </section>
 <button class="chip" id="loc">Locate me</button><div class="fab"><button class="upb" id="upb" aria-label="Upload photos from your gallery" title="Upload photos"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 12.4c-.1-1.6 1-2.7 2.5-2.7l26.8-.3c1.5 0 2.6 1.1 2.6 2.6l.2 23.6c0 1.5-1.1 2.7-2.6 2.7l-26.8.2c-1.5 0-2.6-1.1-2.6-2.6z"/><path d="M9.2 31.5l8.8-8.6 6.4 6.1 4.2-3.9 9.9 8.6"/><circle cx="31.5" cy="17.4" r="2.6"/><path d="M24 44.5V35.8M20.3 39.3l3.7-3.9 3.8 3.8" stroke-width="2.2"/></svg></button><button class="camb" id="camb" aria-label="Photograph a mushroom" title="Take a photo"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 16.2c0-2 1.4-3.3 3.3-3.4l6-.2 2.6-4.1c.5-.8 1.2-1.1 2.1-1.1l7.4.1c.9 0 1.6.4 2 1.1l2.5 4 6.3.1c1.9 0 3.1 1.5 3.1 3.4l-.3 19.2c0 1.9-1.4 3.2-3.3 3.2L9.6 38.8c-1.9 0-3.2-1.4-3.2-3.3z"/><circle cx="24" cy="25.5" r="8.2"/><path d="M19.6 23.2c.8-2 2.6-3.3 4.7-3.4" stroke-width="1.8"/><path d="M35.2 18.4h2.4M10.5 12.6V10.4h4.2"/></svg></button></div><div class="hint" id="placeh" hidden></div><input type="file" id="upf" accept="image/*" multiple hidden><div class="toast" id="toast" hidden></div><input type="file" id="cam" accept="image/*" capture="environment" hidden>
 </main>
-<nav><button class="tab" id="tm" aria-pressed="true">Map</button><button class="tab" id="td" aria-pressed="false">Mushroomdex</button><button class="tab" id="to" aria-pressed="false">Oddities</button><button class="tab" id="tj" aria-pressed="false">Journal</button><button class="tab" id="ts" aria-pressed="false">Settings</button></nav>
+<nav><button class="tab" id="tm" aria-pressed="true">Map</button><button class="tab" id="td" aria-pressed="false">Mushroomdex</button><button class="tab" id="to" aria-pressed="false" hidden>Oddities</button><button class="tab" id="tj" aria-pressed="false">Journal</button><button class="tab" id="ts" aria-pressed="false">Settings</button></nav>
 </div>
 <div id="ovl"></div>
 <script>
 /* v22: Interesting Oddities are paused. Set to true to bring the tab, pins, stamps and logging back. Stored st.odd data and XP are untouched. */
 var ODDITIES_ENABLED=false;
-if(!ODDITIES_ENABLED){const t=document.getElementById('to');if(t)t.remove()}
+if(!ODDITIES_ENABLED){const t=document.getElementById('to');if(t)t.remove()}else{const t=document.getElementById('to');if(t)t.hidden=false}
 function rowBtns(root){root.querySelectorAll('.btn').forEach(b=>{const p=b.parentNode;if(!p||p.classList.contains('brow')||p.classList.contains('row'))return;let v=b.previousSibling;while(v&&v.nodeType===3&&!v.textContent.trim())v=v.previousSibling;if(v&&v.nodeType===1&&v.classList.contains('btn'))return;const run=[b];let n=b.nextSibling;while(n){if(n.nodeType===3&&!n.textContent.trim()){n=n.nextSibling;continue}if(n.nodeType===1&&n.classList.contains('btn')){run.push(n);n=n.nextSibling}else break}const w=document.createElement('div');w.className='brow';p.insertBefore(w,b);run.forEach(x=>w.appendChild(x))})}
 new MutationObserver(()=>rowBtns(document.getElementById('ovl'))).observe(document.getElementById('ovl'),{childList:true,subtree:true});
 const H={deadly:['Deadly','--deadly'],poisonous:['Poisonous','--pois'],unknown:['Unknown until confirmed','--unk'],notmeal:['Not a meal','--notm']};
