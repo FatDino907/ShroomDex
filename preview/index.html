@@ -290,11 +290,12 @@ nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-w
 body.on-map nav{position:static;left:auto;bottom:auto;transform:none;width:auto;max-width:none;border-top:0;background:transparent}
 #rvsec,#avpage,#qzfb{scroll-margin-top:12px;scroll-margin-bottom:90px}
 .ov{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
-.card{margin:auto 0;max-height:none;overflow:visible;flex:0 0 auto;box-sizing:border-box}
+.card{margin:auto 0;max-height:none;overflow:visible;flex:0 0 auto}
 .card.chs{display:block;overflow:visible;padding-bottom:18px}
-.chs>.ph{max-height:240px;min-height:0;object-fit:contain}
 .chs>.scr{overflow:visible;margin:0;padding:0}
 .chs>.ft{margin-top:12px}
+/* tall popups: keep the parchment highlight the size it had when the card was capped at 92% of the screen */
+.card{background-size:auto,100% min(100%,92vh),auto;background-repeat:repeat,no-repeat,repeat}
 </style><script>try{const L=JSON.parse(localStorage.getItem('ff-look')||'{}'),r=document.documentElement;if(L.skin==='night')r.setAttribute('data-theme','dark');else if(L.skin&&L.skin!=='auto'){r.setAttribute('data-theme','light');if(L.skin!=='parchment')r.setAttribute('data-skin',L.skin)}}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../logo.svg" type="image/svg+xml"><link rel="preload" href="../fonts/fell.woff2" as="font" type="font/woff2" crossorigin><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ShroomDex"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#36261a">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
