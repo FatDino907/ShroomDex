@@ -88,7 +88,7 @@
       await persist();
     },
     async snapshot(){ return await savedSt(); },
-    openSettings(){ tab("d"); },
+    openSettings(){ tab("s"); },
     async replaceAll(){
       await loadSt();
       st.finds = []; st.later = []; st.odd = []; st.got = {};
@@ -100,15 +100,12 @@
   css.textContent = "#fgsCard{max-width:520px;margin:18px auto 6px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:left;color:var(--ink)}.fgs-h{margin:0 0 6px;font-size:17px;color:var(--rust)}.fgs-note{font-size:13px;margin:6px 0;color:var(--ink)}.fgs-small{font-size:12px;color:var(--mute)}.fgs-notice{font-weight:bold}.fgs-l{display:block;margin:8px 0 2px;font-size:13px}.fgs-i{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.fgs-brow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}#fgsCard .fgs-btn{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--rust);background:var(--rust);color:#fff8ee;text-decoration:none;cursor:pointer}#fgsCard .fgs-btn.alt{background:transparent;color:var(--rust)}#fgsCard .fgs-link{font:italic inherit;font-size:13px;background:none;border:0;text-decoration:underline;color:var(--ink2);cursor:pointer;padding:6px}.fgs-choice{margin-top:10px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px}";
   document.head.appendChild(css);
   const sync = FieldSync.createSync(adapter);
-  let mounted = false;
-  const _drawDex = drawDex;
-  drawDex = function(){
-    _drawDex.apply(this, arguments);
-    const d = document.getElementById("dex"); if(!d) return;
-    let host = document.getElementById("fgsCard");
-    if(!host){ host = document.createElement("div"); host.id = "fgsCard"; const foot = d.querySelector("p.foot"); if(foot) d.insertBefore(host, foot); else d.appendChild(host); }
-    sync.mount(host, "shroom");
+  window.mountSettingsSync = function(){
+    const host = document.getElementById("settings");
+    const card = host && host.querySelector("#fgsCard");
+    if(card) sync.mount(card, "shroom");
   };
+  window.mountSettingsSync();
   sync.start();
   window.__fieldSync = sync;
 })();
