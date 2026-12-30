@@ -184,7 +184,8 @@ ubp:{host:"Mossy conifer woodland",test:"Slice test: uniform inside; dark brown 
 rcs:{host:"Under birch, aspen and spruce",test:"Cut the flesh: darkens wine-red to grey-black"},
 gwx:{host:"Moss and muskeg",test:"Scarlet funnel with decurrent yellow gills"},
 bep:{spore:"Pink",host:"Mossy grass and open forest edges",test:"Hand lens: blue-black serrated gill edges"},
-wmt:{smell:"Spicy cinnamon ('spicy dirty socks')",spore:"White",host:"Shore pine and conifers in sandy or mossy soil",test:"Slice a button lengthwise: attached notched gills and no sack (an Amanita has free gills and a volva); dig the base",rain:"Old specimens stain brown and the ring collapses"}
+wmt:{smell:"Spicy cinnamon ('spicy dirty socks')",spore:"White",host:"Shore pine and conifers in sandy or mossy soil",test:"Slice a button lengthwise: attached notched gills and no sack (an Amanita has free gills and a volva); dig the base",rain:"Old specimens stain brown and the ring collapses"},
+icl:{spore:"Colorless (microscopic; crustose lichen)",host:"Damp rotting conifer wood, nurse logs, moss and peat in wet forests",test:"Look closely at the substrate and discs: smooth pastel-pink flat-to-convex discs sitting directly on a mint-green crust over rotting wood (not on stalks in bare soil)",rain:"Crust turns brighter mint-green and pink discs look plumper when wet; dries paler gray-green in dry spells"}
 };
 const K={
 white:"u=g;st=r,v;sb=g,m;c=w",gris:"u=g;st=v;sb=g,m;c=n",pant:"u=g;st=r,v;sb=g;c=n",egg:"u=o;st=v;sb=g,m;c=w",jon:"u=g;st=r,v;sb=g;c=n",
@@ -218,7 +219,7 @@ dry:"u=p;st=n;sb=hw;sp=s;c=n,y",smb:"u=p;st=n;sb=hw;c=n,w",hfm:"u=o;sb=cw;c=n",s
 gpp:"u=g;st=n;sb=hw;c=n,w",lbl:"u=p;st=r;sb=g;c=y,n",art2:"u=o;sb=hw,g;c=o",gbg:"u=g;st=k;sb=g;sp=s;c=u,p",fbg:"u=g;st=k;sb=g,m;c=u,p,e",
 ggr:"u=g;st=k;sb=g;c=e",omc2:"u=g;sb=m,cw;c=o",btc:"u=g;sb=g;c=n",brr:"u=g;sb=g;sp=d;c=n,y",mow:"u=g;sb=g;c=n",
 lpf:"u=o;sb=g;c=o,y",geb:"u=g;sb=g;c=n,e",ubp:"u=o;sb=m,g;c=n",rcs:"u=p;sb=g;sp=d;c=o,r",gwx:"u=g;sb=m;c=r,o",
-bep:"u=g;sb=m,g;c=b,k",wmt:"u=g;st=r;sb=g;sp=s;c=w,n"
+bep:"u=g;sb=m,g;c=b,k",wmt:"u=g;st=r;sb=g;sp=s;c=w,n",icl:"u=o;st=n;sb=cw,m;c=r,e"
 };
 function parseK(s){const o={};s.split(";").forEach(p=>{const [k,v]=p.split("=");o[k]=v.split(",")});return o}
 const KEY={};Object.keys(K).forEach(id=>KEY[id]=parseK(K[id]));
