@@ -56,12 +56,12 @@
   const bump = (id, n)=>{ if(!id) return; st.got = st.got || {}; const v = (st.got[id]||0) + n; if(v>0) st.got[id]=v; else delete st.got[id]; };
   const adapter = {
     app: APP,
+    sharedOddities: true,
     async readLocal(){
       const cur = await savedSt();
       const out = [], seen = {};
       (cur.finds||[]).forEach(f=>{ if(!f || !f.id || !f.t) return; let k = fkey2(f); if(seen[k]){ seen[k]++; k = k + "#" + seen[k]; } else seen[k]=1; const s = splitFind(f); out.push({ kind:"find", record_id:k, data:s.data, photos:s.photos, born: f.t }); });
       (cur.later||[]).forEach(f=>{ if(!f || !f.t) return; const s = splitFind(f); out.push({ kind:"later", record_id:String(f.t), data:s.data, photos:s.photos, born: f.t }); });
-      (cur.odd||[]).forEach(f=>{ if(!f || !f.t) return; const s = splitFind(f); out.push({ kind:"odd", record_id:f.t + ":" + (f.o||""), data:s.data, photos:s.photos, born: f.t }); });
       try{ const look = localStorage.getItem("ff-look"); if(look) out.push({ kind:"setting", record_id:"look", data:{ value: JSON.parse(look) } }); }catch(e){}
       return out;
     },
@@ -84,11 +84,6 @@
           const i = st.later.findIndex(f=>f && String(f.t)===c.record_id);
           if(c.deleted){ if(i>=0) st.later.splice(i,1); return; }
           const f = joinFind(c.data, c.photos); if(i>=0) st.later[i] = f; else st.later.push(f);
-        } else if(c.kind==="odd"){
-          st.odd = st.odd || [];
-          const i = st.odd.findIndex(f=>f && (f.t + ":" + (f.o||""))===c.record_id);
-          if(c.deleted){ if(i>=0) st.odd.splice(i,1); return; }
-          const f = joinFind(c.data, c.photos); if(i>=0) st.odd[i] = f; else st.odd.push(f);
         } else if(c.kind==="setting" && c.record_id==="look" && !c.deleted && c.data && c.data.value){
           try{ localStorage.setItem("ff-look", JSON.stringify(c.data.value)); if(typeof applyLook==="function") applyLook(getLook()); if(typeof drawSettingsThemes==="function" && document.getElementById("settings") && !document.getElementById("settings").hidden) drawSettingsThemes(); }catch(e){}
         }

@@ -173,7 +173,7 @@ function createSync(ad){
       if(!rows || rows.length < 1000) break;
       from += 1000;
     }
-    return out;
+    return ad.sharedOddities ? out.filter(r=>r.kind!=="odd") : out;
   }
   async function pushRows(rows){
     for(let i=0;i<rows.length;i+=50){
@@ -204,9 +204,18 @@ function createSync(ad){
         if(u && u.id){ uid = u.id; s0.user_id = uid; if(u.email) s0.email = u.email; writeSession(s0); }
         else throw new Error("Your sign-in is missing its account ID. Please sign out and sign in again.");
       }
+      if(ad.sharedOddities && window.FieldOddities){ try{ await window.FieldOddities.ready; }catch(e){} }
       const local = await ad.readLocal();
       const L = new Map(); local.forEach(r=>L.set(rk(r), r));
       const now = Date.now();
+      if(ad.sharedOddities){
+        meta.legacyOdd = meta.legacyOdd || {};
+        for(const k of Object.keys(meta.recs)){
+          if(k.startsWith("odd|")){ meta.legacyOdd[k] = meta.recs[k]; delete meta.recs[k]; }
+        }
+        local.splice(0,local.length,...local.filter(r=>r.kind!=="odd"));
+        L.clear(); local.forEach(r=>L.set(rk(r),r));
+      }
       // 1. Detect local changes and deletions since the last sync.
       for(const [k, r] of L){
         const h = hash(stable(r.data) + "|" + stable(r.photos||{}));
@@ -315,7 +324,19 @@ function createSync(ad){
   function sync(reason){
     if(running){ queued = true; if(ui) ui.render(); return running; }
     let p;
-    p = doSync(reason).finally(()=>{ if(running === p) running = null; activeStatus = ""; if(ui) ui.render(); if(queued){ queued = false; schedule(1500); } });
+    const run = async()=>{
+      const result = await doSync(reason);
+      if(ad.sharedOddities && window.FieldOddities && readSession()){
+        try{ await window.FieldOddities.sync(); }
+        catch(e){
+          const msg = "Oddities: " + (e && e.message || "sync didn't finish");
+          if(meta){ if(!meta.lastError) meta.lastError = msg; meta.pending = true; await saveMeta(); }
+          return result && result.error ? result : { error:msg };
+        }
+      }
+      return result;
+    };
+    p = run().finally(()=>{ if(running === p) running = null; activeStatus = ""; if(ui) ui.render(); if(queued){ queued = false; schedule(1500); } });
     running = p;
     if(ui) ui.render();
     return running;
@@ -445,6 +466,7 @@ function createSync(ad){
         writeSession(null); meta.notice = "Signed out. The finds on this device were kept.";
       } else if(a==="keepmine"){
         const s = readSession(); if(!s) return;
+        if(ad.sharedOddities && window.FieldOddities) await window.FieldOddities.account("keepmine", s.user_id);
         meta.owner = s.user_id; meta.ownerEmail = s.email || ""; meta.notice = "This device's finds will be added to "+(s.email||"this account")+".";
         await saveMeta(); await sync("keepmine");
       } else if(a==="switch"){
@@ -453,6 +475,7 @@ function createSync(ad){
         const local = await ad.readLocal();
         const backed = await mSet(APP + ":device-backup:" + Date.now(), { at: Date.now(), owner: meta.owner, ownerEmail: meta.ownerEmail, records: ad.snapshot ? await ad.snapshot() : local });
         if(!backed) throw new Error("Could not save a backup copy on this device. Nothing was changed.");
+        if(ad.sharedOddities && window.FieldOddities) await window.FieldOddities.account("switch", s.user_id);
         await ad.replaceAll([]);
         meta.recs = {}; meta.owner = s.user_id; meta.ownerEmail = s.email || ""; meta.notice = "Switched to "+(s.email||"this account")+". The previous finds are backed up on this device.";
         await saveMeta(); if(ad.afterApply) ad.afterApply(); await sync("switch");
@@ -489,5 +512,5 @@ function createSync(ad){
   return { start, sync, mount, _meta: ()=>meta };
 }
 
-window.FieldSync = { createSync, readSession, SB_URL };
+window.FieldSync = { createSync, readSession, SB_URL, odd:{ authed, readSession, mGet, mSet, stable, hash, dataURLtoBlob, blobToDataURL, safeName, mapLimit } };
 })();
