@@ -381,17 +381,17 @@ css.textContent=`
 .fo-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:100%;min-height:56px;margin:10px 0;padding:10px 14px;box-sizing:border-box;text-align:left;border:1.2px solid var(--ink2,var(--line));border-radius:4px;background:var(--paper2,var(--panel));color:var(--ink);font:inherit;cursor:pointer;box-shadow:1px 2px 0 rgba(54,38,26,.14)}
 #ach .fo-entry{max-width:420px;margin:10px auto 16px}
 .fo-entry>span:first-child{min-width:0;display:flex;flex-direction:column;gap:2px}
-.fo-entry b{font:400 21px/1.15 var(--fhead,Georgia,serif);color:var(--ink)}
-.fo-entry small{font-size:12.5px;color:var(--mute)}
-.fo-entry .fo-arrow{font-size:25px;color:var(--ink2,var(--ink))}
-#fieldOddities{position:fixed;inset:0;z-index:10000;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--bg);color:var(--ink);font:15.5px/1.5 var(--fbody,system-ui,sans-serif);padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(36px + env(safe-area-inset-bottom,0px));box-sizing:border-box;text-align:left}
+.fo-entry b{font:400 1.3125rem/1.15 var(--fhead,Georgia,serif);color:var(--ink)}
+.fo-entry small{font-size:0.78125rem;color:var(--mute)}
+.fo-entry .fo-arrow{font-size:1.5625rem;color:var(--ink2,var(--ink))}
+#fieldOddities{position:fixed;inset:0;z-index:10000;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--bg);color:var(--ink);font:0.96875rem/1.5 var(--fbody,system-ui,sans-serif);padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(36px + env(safe-area-inset-bottom,0px));box-sizing:border-box;text-align:left}
 #fieldOddities *,#fieldOddities *::before,#fieldOddities *::after{box-sizing:border-box}
 #fieldOddities [hidden],.fo-entry[hidden]{display:none!important}
 #fieldOddities .fo-page{max-width:980px;margin:0 auto;padding:16px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);box-shadow:inset 0 0 0 5px var(--panel),inset 0 0 0 6px var(--line),2px 4px 0 rgba(30,20,10,.18)}
-#fieldOddities h2{font:400 32px/1.1 var(--fhead,Georgia,serif);margin:12px 0 8px;color:var(--ink);overflow-wrap:anywhere;text-align:left}
-#fieldOddities h3{font:400 22px var(--fhead,Georgia,serif);margin:16px 0 8px;color:var(--ink)}
+#fieldOddities h2{font:400 2rem/1.1 var(--fhead,Georgia,serif);margin:12px 0 8px;color:var(--ink);overflow-wrap:anywhere;text-align:left}
+#fieldOddities h3{font:400 1.375rem var(--fhead,Georgia,serif);margin:16px 0 8px;color:var(--ink)}
 #fieldOddities p{margin:8px 0;color:var(--ink)}
-#fieldOddities .fo-muted,#fieldOddities .fo-status{color:var(--mute);font-size:13.5px}
+#fieldOddities .fo-muted,#fieldOddities .fo-status{color:var(--mute);font-size:0.84375rem}
 #fieldOddities .fo-top,#fieldOddities .fo-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
 #fieldOddities button{font:inherit;cursor:pointer;min-height:42px;padding:8px 14px;border-radius:24px;border:1.5px solid var(--pine);background:var(--panel);color:var(--ink);line-height:1.25;touch-action:manipulation}
 #fieldOddities button.fo-primary{background:var(--pine);color:var(--panel);border-color:var(--pine);font-weight:600}
@@ -399,7 +399,7 @@ css.textContent=`
 #fieldOddities button:disabled{opacity:.55;cursor:default}
 #fieldOddities :focus-visible,.fo-entry:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
 #fieldOddities .fo-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,180px);gap:8px;margin:14px 0}
-#fieldOddities input,#fieldOddities textarea,#fieldOddities select{display:block;width:100%;min-width:0;min-height:44px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;color-scheme:inherit}
+#fieldOddities input,#fieldOddities textarea,#fieldOddities select{display:block;width:100%;min-width:0;min-height:44px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;color-scheme:inherit}
 #fieldOddities textarea{min-height:100px;resize:vertical}
 #fieldOddities label.fo-label{display:block;margin:14px 0 0;font-weight:600;color:var(--ink)}
 #fieldOddities label.fo-label>input,#fieldOddities label.fo-label>textarea,#fieldOddities label.fo-label>select{margin-top:5px;font-weight:400}
@@ -409,10 +409,10 @@ css.textContent=`
 #fieldOddities button.fo-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:8px;border:1px solid var(--line);border-radius:5px;background:var(--paper2,var(--bg));text-align:left;color:var(--ink);white-space:normal;overflow:visible}
 #fieldOddities .fo-thumb{width:100%;height:145px;padding:5px;margin-bottom:7px;background:var(--bg);display:flex;align-items:center;justify-content:center;border-radius:3px}
 #fieldOddities .fo-thumb img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-#fieldOddities .fo-empty{font:400 30px var(--fhead,Georgia,serif);color:var(--pine)}
-#fieldOddities .fo-card b{font:400 20px/1.15 var(--fhead,Georgia,serif);overflow-wrap:anywhere}
-#fieldOddities .fo-card small{display:block;margin-top:4px;color:var(--mute);font-size:12.5px;overflow-wrap:anywhere}
-#fieldOddities .fo-tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:1px 10px;margin:2px 5px 2px 0;font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+#fieldOddities .fo-empty{font:400 1.875rem var(--fhead,Georgia,serif);color:var(--pine)}
+#fieldOddities .fo-card b{font:400 1.25rem/1.15 var(--fhead,Georgia,serif);overflow-wrap:anywhere}
+#fieldOddities .fo-card small{display:block;margin-top:4px;color:var(--mute);font-size:0.78125rem;overflow-wrap:anywhere}
+#fieldOddities .fo-tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:1px 10px;margin:2px 5px 2px 0;font-size:0.8125rem;color:var(--ink);overflow-wrap:anywhere}
 #fieldOddities figure{margin:12px 0;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:4px}
 #fieldOddities figure img{display:block;width:100%;height:auto;object-fit:contain}
 #fieldOddities .fo-notes{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
@@ -422,13 +422,13 @@ css.textContent=`
 #fieldOddities .fo-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 #fieldOddities .fo-preview{border:1px solid var(--line);padding:6px;border-radius:4px;background:var(--bg);min-width:0}
 #fieldOddities .fo-preview img{display:block;width:100%;height:140px;object-fit:contain;padding:3px;margin-bottom:6px}
-#fieldOddities .fo-preview button{width:100%;font-size:13px;padding:6px}
+#fieldOddities .fo-preview button{width:100%;font-size:0.8125rem;padding:6px}
 #fieldOddities .fo-coords{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 #fieldOddities .fo-choose{position:relative;width:100%;height:240px;margin:10px 0 0;border:1px solid var(--line);z-index:0}
 #fieldOddities .fo-error{color:var(--ink);border-left:3px solid var(--red,var(--ink));padding:6px 10px;font-weight:600}
 #fieldOddities .fo-picker{background:var(--bg)}
 .fo-pin-wrap{background:none;border:0}
-.fo-pin{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border:2px solid #fff8ee;border-radius:5px;transform:rotate(45deg);background:#713b68;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.55);font-size:13px;line-height:1}
+.fo-pin{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border:2px solid #fff8ee;border-radius:5px;transform:rotate(45deg);background:#713b68;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.55);font-size:0.8125rem;line-height:1}
 .fo-pin-wrap:focus .fo-pin{outline:3px solid #fff}
 html[data-skin="forbidden"] #fieldOddities .fo-page{border-color:#b89361}
 @media(min-width:700px){#fieldOddities{padding:24px}#fieldOddities .fo-page{padding:26px}#fieldOddities .fo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#fieldOddities .fo-thumb{height:190px}#fieldOddities .fo-previews{grid-template-columns:repeat(4,minmax(0,1fr))}}
