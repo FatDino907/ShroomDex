@@ -44,13 +44,27 @@ async function sbFetch(path, opts){
   const headers = Object.assign({ apikey: SB_KEY }, opts.headers||{});
   if(opts.body && !(opts.body instanceof Blob) && !headers["content-type"]) headers["content-type"] = "application/json";
   if(!headers.authorization) headers.authorization = "Bearer " + SB_KEY;
+  const ctl = typeof AbortController==="function" ? new AbortController() : null;
+  const tm = ctl ? setTimeout(()=>ctl.abort(), opts.timeoutMs || 25000) : null;
   let r;
-  try{ r = await fetch(SB_URL + path, Object.assign({}, opts, { headers })); }
-  catch(e){ throw new NetErr(navigator.onLine===false ? "You're offline. Changes are saved on this device and will sync when you're back online." : "Could not reach the login service. It may be paused or unreachable. Your finds are safe on this device."); }
-  if(opts.raw) return r;
-  const txt = await r.text(); let j=null; try{ j = txt ? JSON.parse(txt) : null; }catch(e){ j=null; }
-  if(!r.ok){ const msg = j && (j.msg || j.error_description || j.message || j.error || j.error_code) || ""; const er = new Error(friendly(msg, r.status)); er.status=r.status; er.code = j && (j.error_code || j.code); throw er; }
-  return j;
+  try{
+    r = await fetch(SB_URL + path, Object.assign({}, opts, { headers, signal: ctl ? ctl.signal : opts.signal }));
+    if(opts.rawBlob){
+      if(!r.ok){ const e=new Error("Could not download a photo (HTTP "+r.status+")."); e.status=r.status; throw e; }
+      return await r.blob();
+    }
+    if(opts.raw) return r;
+    const txt = await r.text();
+    let j=null; try{ j = txt ? JSON.parse(txt) : null; }catch(e){ j=null; }
+    if(!r.ok){ const msg = j && (j.msg || j.error_description || j.message || j.error || j.error_code) || ""; const er = new Error(friendly(msg, r.status)); er.status=r.status; er.code = j && (j.error_code || j.code); throw er; }
+    return j;
+  }catch(e){
+    if(e && e.name==="AbortError") throw new NetErr("Sync timed out while talking to the server. Your finds are safe on this device — tap Sync now to continue.");
+    if(e instanceof NetErr || e.status) throw e;
+    throw new NetErr(navigator.onLine===false ? "You're offline. Changes are saved on this device and will sync when you're back online." : "Could not reach the login service. It may be paused or unreachable. Your finds are safe on this device.");
+  }finally{
+    if(tm) clearTimeout(tm);
+  }
 }
 let refreshing = null;
 async function freshSession(){
@@ -99,25 +113,44 @@ function blobToDataURL(b){ return new Promise((res,rej)=>{ const r=new FileReade
 function safeName(s){ return String(s).replace(/[^A-Za-z0-9._-]/g, c=>"_"+c.charCodeAt(0).toString(16)); }
 function fmtTime(t){ try{ return new Date(t).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}); }catch(e){ return ""; } }
 const rk = r => r.kind + "|" + r.record_id;
+async function mapLimit(items, limit, fn){
+  const out = new Array(items.length);
+  let i = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async ()=>{
+    while(i < items.length){ const idx = i++; out[idx] = await fn(items[idx], idx); }
+  });
+  await Promise.all(workers);
+  return out;
+}
 
 /* ---------- the sync engine ---------- */
 function createSync(ad){
   const APP = ad.app;
   const MK = APP + ":meta";
-  let meta = null, running = null, queued = false, timer = null, ui = null, linkMode = null;
+  let meta = null, running = null, queued = false, timer = null, ui = null, linkMode = null, activeStatus = "";
 
   async function loadMeta(){ if(!meta){ meta = (await mGet(MK)) || {}; meta.recs = meta.recs || {}; } return meta; }
   async function saveMeta(){ if(meta) await mSet(MK, meta); }
 
-  function status(text, kind){ if(meta){ meta.status = text; meta.statusKind = kind||""; } if(ui) ui.render(); }
+  function status(text, kind){
+    activeStatus = text || "";
+    if(meta){ meta.status = activeStatus; meta.statusKind = kind||""; }
+    const el = ui && ui.host && ui.host.querySelector("#fgsStatus");
+    if(el && running && activeStatus){ el.textContent = baseStatus(); return; }
+    if(ui) ui.render();
+  }
   function baseStatus(){
     const s = readSession();
     if(!s) return "Not signed in. Your finds stay on this device.";
     if(meta && meta.owner && meta.owner !== s.user_id) return "Signed in as "+(s.email||"another account")+". This device's finds belong to "+(meta.ownerEmail||"a different login")+", so nothing is synced or mixed. Sign out to keep using them here, or choose below.";
+    if(activeStatus) return "Signed in as "+(s.email||"you")+". "+activeStatus;
     if(navigator.onLine===false) return "Signed in as "+(s.email||"you")+". Offline: changes are saved here and will sync when you're back online.";
     if(meta && meta.lastError) return "Signed in as "+(s.email||"you")+". Last sync didn't finish: "+meta.lastError + (meta.lastSync ? " Last good sync "+fmtTime(meta.lastSync)+"." : "");
     if(meta && meta.pending) return "Signed in as "+(s.email||"you")+". Changes are waiting to sync." + (meta.lastSync ? " Last synced "+fmtTime(meta.lastSync)+"." : "");
-    if(meta && meta.lastSync) return "Signed in as "+(s.email||"you")+". Last synced "+fmtTime(meta.lastSync)+".";
+    if(meta && meta.lastSync){
+      if(Date.now() - meta.lastSync < 60000) return "Signed in as "+(s.email||"you")+". Synced just now.";
+      return "Signed in as "+(s.email||"you")+". Last synced "+fmtTime(meta.lastSync)+".";
+    }
     return "Signed in as "+(s.email||"you")+". Not synced yet.";
   }
 
@@ -129,9 +162,8 @@ function createSync(ad){
     return path;
   }
   async function downloadPhoto(path){
-    const r = await authed("/storage/v1/object/" + BUCKET + "/" + path.split("/").map(encodeURIComponent).join("/"), { raw:true });
-    if(!r.ok){ const e=new Error("Could not download a photo (HTTP "+r.status+")."); e.status=r.status; throw e; }
-    return blobToDataURL(await r.blob());
+    const b = await authed("/storage/v1/object/" + BUCKET + "/" + path.split("/").map(encodeURIComponent).join("/"), { rawBlob:true, timeoutMs:30000 });
+    return blobToDataURL(b);
   }
   async function fetchRemote(){
     const out = []; let from = 0;
@@ -163,9 +195,15 @@ function createSync(ad){
     }
     if(meta.owner && meta.owner !== s0.user_id){ if(ui) ui.render(); return; }
     if(navigator.onLine===false){ meta.pending = true; await saveMeta(); if(ui) ui.render(); return; }
-    status("Syncing…");
-    const uid = s0.user_id;
+    activeStatus = "Syncing…";
+    if(ui) ui.render();
+    let uid = s0.user_id;
     try{
+      if(!uid){
+        const u = await authed("/auth/v1/user", {});
+        if(u && u.id){ uid = u.id; s0.user_id = uid; if(u.email) s0.email = u.email; writeSession(s0); }
+        else throw new Error("Your sign-in is missing its account ID. Please sign out and sign in again.");
+      }
       const local = await ad.readLocal();
       const L = new Map(); local.forEach(r=>L.set(rk(r), r));
       const now = Date.now();
@@ -201,21 +239,31 @@ function createSync(ad){
           apply.push({ kind: rr.kind, record_id: rr.record_id, payload: rr.payload || {}, photo_paths: rr.photo_paths || {}, u: tOf(rr), remote: rr });
         }
       }
-      // Download photos for rows we will apply.
-      const ready = [];
-      for(const a of apply){
-        if(a.deleted){ ready.push(a); continue; }
-        const photos = {};
-        const paths = a.photo_paths || {};
-        for(const f of Object.keys(paths)){ if(paths[f]) photos[f] = await downloadPhoto(paths[f]); }
-        ready.push({ kind:a.kind, record_id:a.record_id, data:a.payload, photos, u:a.u });
-      }
-      if(ready.length){
-        await ad.applyRemote(ready);
-        for(const a of ready){
-          const k = a.kind+"|"+a.record_id;
-          if(a.deleted) meta.recs[k] = { h:"", u:a.u, d:true };
-          else meta.recs[k] = { h: hash(stable(a.data) + "|" + stable(a.photos||{})), u:a.u, d:false };
+      // Download photos in concurrent batches and save incrementally so progress is visible and resumable.
+      const BATCH = 12;
+      let appliedTotal = 0;
+      for(let start = 0; start < apply.length; start += BATCH){
+        const slice = apply.slice(start, start + BATCH);
+        if(apply.length > 1) status("Downloading " + Math.min(start + slice.length, apply.length) + " of " + apply.length + "…");
+        const batchReady = await mapLimit(slice, 6, async (a)=>{
+          if(a.deleted) return a;
+          const photos = {};
+          const paths = a.photo_paths || {};
+          const keys = Object.keys(paths).filter(f => paths[f]);
+          for(const f of keys){ photos[f] = await downloadPhoto(paths[f]); }
+          return { kind:a.kind, record_id:a.record_id, data:a.payload, photos, u:a.u };
+        });
+        if(batchReady.length){
+          await ad.applyRemote(batchReady);
+          for(const a of batchReady){
+            const k = a.kind+"|"+a.record_id;
+            if(a.deleted) meta.recs[k] = { h:"", u:a.u, d:true };
+            else meta.recs[k] = { h: hash(stable(a.data) + "|" + stable(a.photos||{})), u:a.u, d:false };
+          }
+          meta.owner = uid; meta.ownerEmail = s0.email || meta.ownerEmail || "";
+          await saveMeta();
+          appliedTotal += batchReady.length;
+          if(ad.afterApply) ad.afterApply();
         }
       }
       // 3. Upload local records and deletions the account doesn't have, or that are newer here.
@@ -242,14 +290,19 @@ function createSync(ad){
         const [kind, ...rest] = k.split("|");
         up.push({ app: APP, kind, record_id: rest.join("|"), payload: null, photo_paths: null, deleted: true, client_updated_at: new Date(m.u).toISOString() });
       }
-      if(up.length) await pushRows(up);
+      if(up.length){
+        status("Uploading " + up.length + " " + (up.length===1 ? "change" : "changes") + "…");
+        await pushRows(up);
+      }
       meta.owner = uid; meta.ownerEmail = s0.email || meta.ownerEmail || "";
       meta.lastSync = Date.now(); meta.lastError = ""; meta.pending = false;
+      activeStatus = "";
       await saveMeta();
-      if(ready.length && ad.afterApply) ad.afterApply();
+      if(appliedTotal && ad.afterApply) ad.afterApply();
       if(ui) ui.render();
-      return { applied: ready.length, uploaded: up.length, firstBind };
+      return { applied: appliedTotal, uploaded: up.length, firstBind };
     }catch(e){
+      activeStatus = "";
       meta.lastError = (e && e.message) || "unknown error"; meta.pending = true;
       await saveMeta(); if(ui) ui.render();
       return { error: meta.lastError };
@@ -260,8 +313,11 @@ function createSync(ad){
     return Object.keys(photos).some(f => typeof photos[f]==="string" && photos[f].startsWith("data:") && !paths[f]);
   }
   function sync(reason){
-    if(running){ queued = true; return running; }
-    running = doSync(reason).finally(()=>{ running = null; if(queued){ queued = false; schedule(1500); } });
+    if(running){ queued = true; if(ui) ui.render(); return running; }
+    let p;
+    p = doSync(reason).finally(()=>{ if(running === p) running = null; activeStatus = ""; if(ui) ui.render(); if(queued){ queued = false; schedule(1500); } });
+    running = p;
+    if(ui) ui.render();
     return running;
   }
   function schedule(ms){ clearTimeout(timer); timer = setTimeout(()=>{ if(readSession()) sync("change"); }, ms==null ? 4000 : ms); }
@@ -321,7 +377,7 @@ function createSync(ad){
     if(linkMode==="recovery" && s){
       html += '<label class="fgs-l">New password<input class="fgs-i" id="fgsNewPass" type="password" autocomplete="new-password"></label><div class="fgs-brow"><button type="button" class="fgs-btn" data-a="setpass">Save new password</button></div>';
     } else if(s){
-      html += '<div class="fgs-brow"><button type="button" class="fgs-btn" data-a="sync">Sync now</button><button type="button" class="fgs-btn alt" data-a="signout">Sign out</button></div>';
+      html += '<div class="fgs-brow"><button type="button" class="fgs-btn" data-a="sync"'+(running?' disabled':'')+'>'+(running?'Syncing…':'Sync now')+'</button><button type="button" class="fgs-btn alt" data-a="signout">Sign out</button></div>';
       if(conflict){
         html += '<div class="fgs-choice"><p class="fgs-note">Which finds should this device use with '+esc(s.email||"this account")+'?</p><div class="fgs-brow"><button type="button" class="fgs-btn alt" data-a="keepmine">Add this device\'s finds to this account</button><button type="button" class="fgs-btn alt" data-a="switch">Use only this account\'s finds here</button></div><p class="fgs-note">"Use only this account\'s finds here" first saves a backup copy of this device\'s finds on this device.</p></div>';
       }
