@@ -354,12 +354,48 @@ nav .tab{font-size:15px;padding-left:2px;padding-right:2px}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]) #quiz .qzcard{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px var(--line),1px 2px 0 rgba(0,0,0,.22)}
 }
-</style><script>try{const L=JSON.parse(localStorage.getItem('ff-look')||'{}'),r=document.documentElement;if(L.skin==='night')r.setAttribute('data-theme','dark');else if(L.skin&&L.skin!=='auto'){r.setAttribute('data-theme','light');if(L.skin!=='parchment')r.setAttribute('data-skin',L.skin)}}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../logo.svg" type="image/svg+xml"><link rel="preload" href="../fonts/fell.woff2" as="font" type="font/woff2" crossorigin><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ShroomDex"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#36261a">
+/* v45: Forbidden Fruit */
+:root[data-skin="forbidden"]{--bg:#241326;--panel:#3b2036;--paper2:#43243d;--ink:#fff3df;--ink2:#f0dcc8;--mute:#dcc3d2;--line:#a78269;--pine:#e5c582;--red:#f4a0ac;--rust:#8f2343;--ochre:#e8c77f;--deadly:#ffb3bd;--pois:#ffc39d;--unk:#efd58e;--notm:#c9d8e6;--map1:#302033;--map2:#3b293e;--tree:#66536b;--water:#44324f;--shade:rgba(15,5,18,.72);color-scheme:dark}
+:root[data-skin="forbidden"] body{background:var(--noise),radial-gradient(120% 70% at 50% 0%,rgba(146,48,100,.28),transparent 65%),radial-gradient(120% 70% at 50% 110%,rgba(91,25,65,.35),transparent 70%),var(--bg);background-attachment:fixed}
+:root[data-skin="forbidden"] header h1{color:#f2dcaa;text-shadow:0 2px 3px rgba(12,3,15,.6)}
+:root[data-skin="forbidden"] header::after,:root[data-skin="forbidden"] .card h2::after,:root[data-skin="forbidden"] .jpage h2::after{filter:sepia(1) saturate(1.5) brightness(2.1) hue-rotate(5deg);opacity:.75}
+:root[data-skin="forbidden"] .card,:root[data-skin="forbidden"] .jpage{background:var(--noise),radial-gradient(120% 60% at 50% 0%,rgba(178,65,113,.16),transparent 65%),var(--panel);border-color:#b89361;box-shadow:inset 0 0 0 5px var(--panel),inset 0 0 0 6px rgba(215,181,119,.45),2px 4px 0 rgba(12,4,15,.4)}
+:root[data-skin="forbidden"] #dex .tile,:root[data-skin="forbidden"] .tile:not(.lock){border-color:#96715f;box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px rgba(215,181,119,.18),1px 2px 0 rgba(12,4,15,.35)}
+:root[data-skin="forbidden"] #dex .tile.fnd{border:3px solid #d5b577}
+:root[data-skin="forbidden"] #dex .tile.fnd::after{color:#241326;background:#d5b577}
+:root[data-skin="forbidden"] .tile img,:root[data-skin="forbidden"] .card img.art,:root[data-skin="forbidden"] .cand img,:root[data-skin="forbidden"] .opt img,:root[data-skin="forbidden"] .ringbox img,:root[data-skin="forbidden"] .sp img{mix-blend-mode:normal}
+:root[data-skin="forbidden"] .btn:not(.alt),:root[data-skin="forbidden"] .camb{background:linear-gradient(180deg,#9e294b,#791b38);color:#fff3df;border-color:#c4a06e;box-shadow:inset 0 0 0 3px #851f3f,inset 0 0 0 4px rgba(235,207,151,.55),1px 2px 0 rgba(12,4,15,.4)}
+:root[data-skin="forbidden"] .btn.alt{background:var(--panel);color:var(--ink);border-color:#b89361;box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px rgba(215,181,119,.3),1px 2px 0 rgba(12,4,15,.35)}
+:root[data-skin="forbidden"] .btn::before{background:#241326;border-color:#e5c582}
+:root[data-skin="forbidden"] .cnt,:root[data-skin="forbidden"] .ang .ax{background:#8f2343;color:#fff3df}
+:root[data-skin="forbidden"] .badge{background:linear-gradient(#3b2036,#3b2036);border-color:var(--c)}
+:root[data-skin="forbidden"] .badge[style*="--c:#4a6b3a"]{color:#b9dda5;border-color:#b9dda5;box-shadow:inset 0 0 0 1.5px #3b2036,inset 0 0 0 2.5px #b9dda5}
+:root[data-skin="forbidden"] .badge[style*="--c:#94650f"]{color:#efd58e;border-color:#efd58e;box-shadow:inset 0 0 0 1.5px #3b2036,inset 0 0 0 2.5px #efd58e}
+:root[data-skin="forbidden"] .badge[style*="--c:#6d4a86"]{color:#e5bcf5;border-color:#e5bcf5;box-shadow:inset 0 0 0 1.5px #3b2036,inset 0 0 0 2.5px #e5bcf5}
+:root[data-skin="forbidden"] .chp.on{background:#8f2343;color:#fff3df;border-color:#c4a06e}
+:root[data-skin="forbidden"] #quiz .qchip.on{background:#8f2343;color:#fff3df;border-color:#c4a06e}
+:root[data-skin="forbidden"] #settings .settings-appearance .lk{border-color:#96715f}
+:root[data-skin="forbidden"] #settings .settings-appearance .lk.on,:root[data-skin="forbidden"] .lk.on{border:2px solid #e5c582;background:var(--noise),linear-gradient(110deg,#682440,#48243d);box-shadow:inset 0 0 0 3px #48243d,inset 0 0 0 4px rgba(229,197,130,.65)}
+:root[data-skin="forbidden"] nav{background:var(--noise),linear-gradient(180deg,#321b33,#211022);border-top-color:#b89361}
+:root[data-skin="forbidden"] body.on-map nav{background:transparent}
+:root[data-skin="forbidden"] nav .tab,:root[data-skin="forbidden"] .tab{background:var(--noise),var(--panel);color:#fff3df;border-color:#96715f;box-shadow:inset 0 0 0 3px var(--panel),1px 2px 0 rgba(12,4,15,.4)}
+:root[data-skin="forbidden"] nav .tab[aria-pressed="true"],:root[data-skin="forbidden"] .tab[aria-pressed="true"]{background:linear-gradient(180deg,#9e294b,#791b38);color:#fff3df;border-color:#d5b577;box-shadow:inset 0 0 0 3px #851f3f,inset 0 0 0 4px rgba(235,207,151,.55),1px 2px 0 rgba(12,4,15,.4)}
+:root[data-skin="forbidden"] nav .tab::before{background:#cdb0c2;border-color:#cdb0c2}
+:root[data-skin="forbidden"] nav .tab[aria-pressed="true"]::before{background:#f2dcaa;border-color:#f2dcaa}
+:root[data-skin="forbidden"] .leaflet-tile-pane{filter:sepia(.3) hue-rotate(285deg) saturate(.7) brightness(.92) contrast(1.05)}
+:root[data-skin="forbidden"] .leaflet-control-zoom a{background:#3b2036;color:#fff3df;border-bottom-color:#96715f}
+:root[data-skin="forbidden"] .leaflet-control-attribution{background:rgba(36,19,38,.94)!important;color:#fff3df!important}
+:root[data-skin="forbidden"] .leaflet-control-attribution a{color:#f2dcaa!important}
+:root[data-skin="forbidden"] .leaflet-popup-content-wrapper,:root[data-skin="forbidden"] .leaflet-popup-tip{border-color:#b89361}
+:root[data-skin="forbidden"] #settings #fgsCard .fgs-h{color:#f4a0ac}
+:root[data-skin="forbidden"] #settings #fgsCard .fgs-btn.alt{color:#f4a0ac;border-color:#d98b99}
+:root[data-skin="forbidden"] #settings #fgsCard .fgs-btn:not(.alt){background:#8f2343;border-color:#c4a06e;color:#fff3df}
+</style><script>try{const L=JSON.parse(localStorage.getItem('ff-look')||'{}'),r=document.documentElement;if(L.skin==='night')r.setAttribute('data-theme','dark');else if(L.skin==='forbidden'){r.setAttribute('data-theme','dark');r.setAttribute('data-skin','forbidden')}else if(L.skin&&L.skin!=='auto'){r.setAttribute('data-theme','light');if(L.skin!=='parchment')r.setAttribute('data-skin',L.skin)}}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../logo.svg" type="image/svg+xml"><link rel="preload" href="../fonts/fell.woff2" as="font" type="font/woff2" crossorigin><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ShroomDex"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#36261a">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 </head>
 <body class="on-map"><div id="app">
-<header><div class="brand"><img src="../icon-192.png" alt="" width="44" height="44"><div><h1>ShroomDex</h1><small>The Sweet Smell of Decay · v44 Preview</small></div></div>
+<header><div class="brand"><img src="../icon-192.png" alt="" width="44" height="44"><div><h1>ShroomDex</h1><small>The Sweet Smell of Decay · v45 Preview</small></div></div>
 <div class="hr"><button class="avb" id="avb" aria-label="Your avatar" hidden><img alt="" width="44" height="44"></button><div class="lv"><span id="rank" class="rank"></span><span id="lvl"></span><div class="bar"><i id="xpb"></i></div></div></div></header>
 <main>
 <section id="map" aria-label="Map"></section>
@@ -549,19 +585,21 @@ return `<svg viewBox="0 0 100 100" class="stamp on" style="color:${col};transfor
 let stq=[],stOn=0;
 function stampPop(a){stq.push(a);if(!stOn)nextStamp()}
 function nextStamp(){const a=stq.shift();if(!a){stOn=0;return}stOn=1;const e=document.createElement('div');e.className='stpop';e.setAttribute('role','status');e.innerHTML=`${stampSvg(a,1)}<div class="lab"><b>${esc(a.n)}</b><small>${esc(a.h)} · +${a.x} XP · +${a.x} spores</small></div>`;document.body.appendChild(e);toast('Stamp earned: '+a.n+' (+'+a.x+' XP, +'+a.x+' spores)');setTimeout(()=>e.classList.add('out'),2600);setTimeout(()=>{e.remove();nextStamp()},3100)}
-const SKINS=[{id:'auto',n:'Auto',d:'Parchment by day, Night Journal when your phone is in dark mode',sw:['#ecdfc2','#231a12','#8c3b20']},{id:'parchment',n:'Parchment',d:'The classic field journal',sw:['#ecdfc2','#36261a','#8c3b20']},{id:'night',n:'Night Journal',d:'Lamp-lit pages for dark evenings',sw:['#231a12','#f0e3c8','#c46a43']},{id:'moss',n:'Rainforest Moss',lv:5,a:'conk',sw:['#dfe3c8','#22301d','#2f5a2c']},{id:'rust',n:'Autumn Rust',lv:10,a:'seasons',sw:['#ead2b4','#3a1f12','#a3401c']},{id:'gilded',n:'Gilded Edition',lv:30,a:'d100',sw:['#efe6cf','#2a1d12','#b8963d']}];
+const SKINS=[{id:'auto',n:'Auto',d:'Parchment by day, Night Journal when your phone is in dark mode',sw:['#ecdfc2','#231a12','#8c3b20']},{id:'parchment',n:'Parchment',d:'The classic field journal',sw:['#ecdfc2','#36261a','#8c3b20']},{id:'night',n:'Night Journal',d:'Lamp-lit pages for dark evenings',sw:['#231a12','#f0e3c8','#c46a43']},{id:'moss',n:'Rainforest Moss',lv:5,a:'conk',sw:['#dfe3c8','#22301d','#2f5a2c']},{id:'rust',n:'Autumn Rust',lv:10,a:'seasons',sw:['#ead2b4','#3a1f12','#a3401c']},{id:'gilded',n:'Gilded Edition',lv:30,a:'d100',sw:['#efe6cf','#2a1d12','#b8963d']},{id:'forbidden',n:'Forbidden Fruit',d:'Dark plum pages and poison-berry red for the mushrooms you look at but never eat.',poison:3,sw:['#241326','#3b2036','#a52c50','#d5b577']}];
 const PINS=[{id:'ink',n:'Ink ring'},{id:'seal',n:'Wax seal',lv:3,a:'ten'},{id:'brass',n:'Brass tack',lv:12,a:'mapper'}];
 const FRAMES=[{id:'ink',n:'Ink rule'},{id:'polaroid',n:'Field polaroid',lv:6,a:'sharp'},{id:'gilt',n:'Gilt frame',lv:20,a:'d50'}];
 const LOOKS={skin:SKINS,pin:PINS,frame:FRAMES};
-const unlocked=o=>!o.lv||lvl()>=o.lv||!!(st.ach&&st.ach[o.a]);
-const reqTxt=o=>'Unlocks at Level '+o.lv+' or with the '+(ACHX[o.a].hid&&!(st.ach||{})[o.a]?'a hidden':'“'+ACHX[o.a].n+'”')+' stamp';
+const poisonCount=()=>{const ids=new Set();(st.finds||[]).forEach(f=>{if(f)ids.add(f.id)});Object.keys(st.got||{}).forEach(k=>{if(st.got[k]>0)ids.add(k)});return S.filter(s=>ids.has(s.id)&&['poisonous','toxic','deadly'].includes(s.h)).length};
+const unlocked=o=>o.poison?poisonCount()>=o.poison:!o.lv||lvl()>=o.lv||!!(st.ach&&st.ach[o.a]);
+const poisonReqTxt=o=>'Unlocks after logging '+o.poison+' poisonous species ('+Math.min(poisonCount(),o.poison)+'/'+o.poison+')';
+const reqTxt=o=>o.poison?poisonReqTxt(o):'Unlocks at Level '+o.lv+' or with the '+(ACHX[o.a].hid&&!(st.ach||{})[o.a]?'a hidden':'“'+ACHX[o.a].n+'”')+' stamp';
 function getLook(){try{return Object.assign({skin:'auto',pin:'ink',frame:'ink'},JSON.parse(localStorage.getItem('ff-look')||'{}'))}catch(e){return{skin:'auto',pin:'ink',frame:'ink'}}}
-function applyLook(L){const r=document.documentElement;r.removeAttribute('data-skin');if(L.skin==='auto')r.removeAttribute('data-theme');else if(L.skin==='night')r.setAttribute('data-theme','dark');else{r.setAttribute('data-theme','light');if(L.skin!=='parchment')r.setAttribute('data-skin',L.skin)}
+function applyLook(L){const r=document.documentElement;r.removeAttribute('data-skin');if(L.skin==='auto')r.removeAttribute('data-theme');else if(L.skin==='night')r.setAttribute('data-theme','dark');else if(L.skin==='forbidden'){r.setAttribute('data-theme','dark');r.setAttribute('data-skin','forbidden')}else{r.setAttribute('data-theme','light');if(L.skin!=='parchment')r.setAttribute('data-skin',L.skin)}
 const b=document.body;b.classList.remove('pins-seal','pins-brass','frames-polaroid','frames-gilt');if(L.pin!=='ink')b.classList.add('pins-'+L.pin);if(L.frame!=='ink')b.classList.add('frames-'+L.frame)}
 function setLook(k,v){const L=getLook(),o=LOOKS[k].find(x=>x.id===v);if(!o||!unlocked(o))return false;L[k]=v;try{localStorage.setItem('ff-look',JSON.stringify(L))}catch(e){}applyLook(L);return true}
 function lookCheck(){const L=getLook();let ch=0;for(const k in LOOKS){const o=LOOKS[k].find(x=>x.id===L[k]);if(!o||!unlocked(o)){L[k]=LOOKS[k][0].id;ch=1}}applyLook(L)}
 function lookRows(k,title){const L=getLook();return `<h3 class="jh">${title}</h3><div class="looks">${LOOKS[k].map(o=>{const u=unlocked(o),on=L[k]===o.id;return `<button class="lk ${on?'on':''}" data-k="${k}" data-v="${o.id}" ${u?'':'aria-disabled="true"'}>${k==='skin'?`<span class="sw">${o.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`:`<span class="sw pv pv-${k}-${o.id}"></span>`}<span><b>${o.n}${on?' ✓':''}</b><br><small>${u?(o.d||'Unlocked'):'🔒 '+reqTxt(o)}</small></span></button>`}).join('')}</div>`}
-function skinReqTxt(o){return 'Unlocks at Level '+o.lv+' (Level '+lvl()+' now)'}
+function skinReqTxt(o){if(o.poison)return poisonReqTxt(o);return 'Unlocks at Level '+o.lv+' (Level '+lvl()+' now)'}
 function drawSettingsThemes(){const d=$('#themePick');if(!d)return;const L=getLook();
 d.innerHTML='<p class="tprog">Level '+lvl()+'. Themes unlock as you level up or earn stamps in your Field Journal.</p><div class="looks">'+SKINS.map(o=>{const u=unlocked(o),on=L.skin===o.id;return '<button type="button" class="lk'+(on?' on':'')+'" data-skin-pick="'+o.id+'" '+(u?'':'aria-disabled="true"')+' aria-pressed="'+on+'"><span class="sw">'+o.sw.map(c=>'<i style="background:'+c+'"></i>').join('')+'</span><span><b>'+esc(o.n)+(on?' ✓':'')+'</b><br><small>'+esc(u?(o.d||'Unlocked'):skinReqTxt(o))+'</small></span></button>'}).join('')+'</div>';
 d.querySelectorAll('[data-skin-pick]').forEach(b=>b.onclick=()=>{const o=SKINS.find(x=>x.id===b.dataset.skinPick);if(!o)return;if(!unlocked(o)){drawSettingsThemes();toast(skinReqTxt(o)+'.');return}if(setLook('skin',o.id)){const y=window.scrollY;drawSettingsThemes();window.scrollTo(0,y);const next=d.querySelector('[data-skin-pick="'+o.id+'"]');if(next)next.focus({preventScroll:true});toast(o.n+' applied')}})}
